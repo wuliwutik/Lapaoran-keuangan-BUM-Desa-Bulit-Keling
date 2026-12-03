@@ -6,96 +6,89 @@
   <title>BUM Desa Bukit Keling — Sistem Informasi Keuangan (Kepmendesa 136/2022)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F4F6FB; color: #0F172A; }
-    .card-fintech { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
-    .sidebar-link.active { background: #EEF2FF; color: #1D4ED8; font-weight: 700; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F4F7FE; color: #0F172A; }
+    .card-fintech { background: #FFFFFF; border-radius: 20px; border: 1px solid rgba(226, 232, 240, 0.85); box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04); }
+    .sidebar-link.active { background: linear-gradient(90deg, #2563EB 0%, #1D4ED8 100%); color: #FFFFFF; box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.35); }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     @media print {
       .no-print { display: none !important; }
-      body { background: #FFF; }
-      .card-fintech { border: none; box-shadow: none; }
+      body { background: #FFFFFF !important; }
+      .print-container { box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+<body>
 
-<!-- ==================== HALAMAN LOGIN SHA-256 ==================== -->
-<div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900">
-  <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-2xl overflow-hidden">
-    <!-- Kiri: Info BUM Desa & Kredensial Uji Coba -->
-    <div class="lg:col-span-6 bg-gradient-to-br from-[#1E1B4B] to-[#1D4ED8] text-white p-8 flex flex-col justify-between">
+<!-- ==================== HALAMAN LOGIN ==================== -->
+<div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#1D4ED8]">
+  <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl bg-white">
+    <div class="md:col-span-6 p-8 md:p-10 bg-gradient-to-br from-[#1E1B4B] to-[#2563EB] text-white flex flex-col justify-between">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-4">
-          <span>Kepmendesa PDTT No. 136 Tahun 2022</span>
-        </div>
-        <h1 class="text-2xl font-extrabold tracking-tight">BUM Desa Bukit Keling</h1>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur">
+          Kepmendesa PDTT No. 136 Tahun 2022
+        </span>
+        <h1 class="text-2xl md:text-3xl font-extrabold mt-4 leading-tight">BUM Desa Bukit Keling</h1>
         <p class="text-blue-100 text-sm mt-1">Desa Wuliwutik, Kecamatan Nita, Kabupaten Sikka</p>
-        <div class="mt-5 p-4 rounded-2xl bg-white/10 border border-white/15 text-xs space-y-1.5">
+        <div class="mt-6 p-4 rounded-2xl bg-white/10 border border-white/15 text-xs space-y-1.5">
           <div class="font-bold text-amber-300 uppercase tracking-wider">Unit Usaha Unggulan</div>
-          <p class="text-white/95 font-medium">Budidaya Cabai Keriting Laju F1 — 3.000 Pohon</p>
-          <p class="text-blue-200">Pencatatan Double-Entry, Konsolidasi RK Unit, Bukti Google Drive, & Enkripsi Login SHA-256.</p>
+          <div class="font-semibold text-sm">Budidaya Cabai Keriting Laju F1 — 3.000 Pohon</div>
+          <p class="text-blue-100/90 leading-relaxed">
+            Pencatatan Double-Entry, Konsolidasi RK Unit, Bukti Google Drive, &amp; Enkripsi Login SHA-256.
+          </p>
         </div>
       </div>
 
-      <div class="mt-6">
-        <div class="text-xs font-bold uppercase tracking-wider text-blue-200 mb-2">Klik Cepat Akun Uji Coba (6 Peran):</div>
-        <div class="grid grid-cols-2 gap-1.5 text-xs">
-          <button type="button" onclick="fillDemoCreds('admin_bendahara','admin123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">
-            <div class="font-bold">Admin / Bendahara</div>
-            <div class="text-blue-200 text-[11px]">admin_bendahara</div>
+      <div class="mt-8">
+        <div class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold mb-2">Klik Cepat Akun Uji Coba (6 Peran):</div>
+        <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+          <button type="button" onclick="fillDemoCreds('admin_bendahara','admin123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition truncate">
+            <strong>Admin / Bendahara</strong><br><span class="opacity-75">admin_bendahara</span>
           </button>
-          <button type="button" onclick="fillDemoCreds('direktur_bumdes','direktur123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">
-            <div class="font-bold">Direktur BUM Desa</div>
-            <div class="text-blue-200 text-[11px]">direktur_bumdes</div>
+          <button type="button" onclick="fillDemoCreds('direktur_bumdes','direktur123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition truncate">
+            <strong>Direktur BUM Desa</strong><br><span class="opacity-75">direktur_bumdes</span>
           </button>
-          <button type="button" onclick="fillDemoCreds('kepala_desa','kades123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">
-            <div class="font-bold">Kepala Desa (Penasihat)</div>
-            <div class="text-blue-200 text-[11px]">kepala_desa</div>
+          <button type="button" onclick="fillDemoCreds('kepala_desa','kades123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition truncate">
+            <strong>Kepala Desa (Penasihat)</strong><br><span class="opacity-75">kepala_desa</span>
           </button>
-          <button type="button" onclick="fillDemoCreds('pengawas','pengawas123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">
-            <div class="font-bold">Pengawas</div>
-            <div class="text-blue-200 text-[11px]">pengawas</div>
+          <button type="button" onclick="fillDemoCreds('pengawas','pengawas123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition truncate">
+            <strong>Pengawas</strong><br><span class="opacity-75">pengawas</span>
           </button>
-          <button type="button" onclick="fillDemoCreds('kasie_pelayanan','kasie123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">
-            <div class="font-bold">Kasie Pelayanan</div>
-            <div class="text-blue-200 text-[11px]">kasie_pelayanan</div>
+          <button type="button" onclick="fillDemoCreds('kasie_pelayanan','kasie123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition truncate">
+            <strong>Kasie Pelayanan</strong><br><span class="opacity-75">kasie_pelayanan</span>
           </button>
-          <button type="button" onclick="fillDemoCreds('bpd_desa','bpd123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">
-            <div class="font-bold">BPD (Transparansi)</div>
-            <div class="text-blue-200 text-[11px]">bpd_desa</div>
+          <button type="button" onclick="fillDemoCreds('bpd_desa','bpd123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition truncate">
+            <strong>BPD (Transparansi)</strong><br><span class="opacity-75">bpd_desa</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Kanan: Form Login -->
-    <div class="lg:col-span-6 p-8 flex flex-col justify-center">
+    <div class="md:col-span-6 p-8 md:p-10 flex flex-col justify-center">
       <div class="mb-6">
-        <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Autentikasi Aman SHA-256</span>
-        <h2 class="text-2xl font-bold text-slate-900 mt-1">Masuk ke Laporan Keuangan BUM Desa</h2>
-        <p class="text-sm text-slate-500 mt-1">Terhubung otomatis ke layanan backend BUM Desa Bukit Keling.</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Autentikasi Aman SHA-256</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Masuk ke Laporan Keuangan BUM Desa</h2>
+        <p id="loginBackendHint" class="text-xs text-slate-500 mt-1">Terhubung langsung ke layanan backend Google Apps Script BUM Desa Bukit Keling.</p>
       </div>
 
       <form id="loginForm" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
-          <input id="loginUsername" type="text" required placeholder="Contoh: admin_bendahara"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="loginUsername" type="text" required value="admin_bendahara"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi</label>
-          <input id="loginPassword" type="password" required placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="loginPassword" type="password" required value="admin123"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm" />
         </div>
 
         <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
 
-        <button type="submit" id="loginBtn"
-          class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/20 transition">
-          Masuk & Verifikasi SHA-256
+        <button id="loginSubmitBtn" type="submit"
+          class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition">
+          Masuk &amp; Verifikasi SHA-256
         </button>
       </form>
     </div>
@@ -103,209 +96,151 @@
 </div>
 
 <!-- ==================== APLIKASI UTAMA ==================== -->
-<div id="appShell" class="hidden min-h-screen flex flex-col lg:flex-row">
-  <!-- SIDEBAR -->
-  <aside class="no-print w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-between shrink-0">
-    <div>
-      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1E1B4B] to-blue-600 text-white flex items-center justify-center font-extrabold text-lg">
-            BK
-          </div>
-          <div>
-            <div id="sidebarBumdesName" class="font-extrabold text-sm text-slate-900 leading-tight">BUM Desa Bukit Keling</div>
-            <div class="text-[11px] text-slate-500">FinFlow • Kepmendesa 136/2022</div>
-          </div>
+<div id="appShell" class="hidden min-h-screen flex">
+  <aside id="sidebar" class="no-print w-64 shrink-0 bg-[#0F172A] text-slate-300 flex flex-col justify-between fixed md:static inset-y-0 left-0 z-40 transition-transform">
+    <div class="p-5">
+      <div class="flex items-center gap-3 pb-5 border-b border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-base shadow-lg shadow-blue-600/30">
+          BK
+        </div>
+        <div>
+          <div id="sidebarBumdesName" class="text-sm font-extrabold text-white leading-tight">BUM Desa Bukit Keling</div>
+          <div class="text-[11px] text-slate-400">Kepmendesa 136/2022</div>
         </div>
       </div>
 
-      <nav class="p-3 space-y-1 text-sm">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="sidebar-link active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 transition">
+      <nav class="mt-5 space-y-1 text-xs font-semibold">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="sidebar-link active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
           <span>📊</span><span>Dashboard</span>
         </button>
-        <button onclick="switchTab('transaksi')" data-tab="transaksi" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 transition">
-          <span>🧾</span><span>Transaksi & Jurnal</span>
+        <button onclick="switchTab('transaksi')" data-tab="transaksi" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 transition">
+          <span>📒</span><span>Transaksi &amp; Jurnal</span>
         </button>
-        <button onclick="switchTab('dompet')" data-tab="dompet" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 transition">
-          <span>💳</span><span>Dompet, Kas & RK</span>
+        <button onclick="switchTab('unit_usaha')" data-tab="unit_usaha" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 transition">
+          <span>🌱</span><span>Unit Usaha</span>
         </button>
-        <button onclick="switchTab('laporan')" data-tab="laporan" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 transition">
+        <button onclick="switchTab('dompet')" data-tab="dompet" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 transition">
+          <span>🏦</span><span>Dompet, Kas &amp; RK</span>
+        </button>
+        <button onclick="switchTab('laporan')" data-tab="laporan" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 transition">
           <span>📑</span><span>Laporan Keuangan</span>
         </button>
-        <button onclick="switchTab('rutin')" data-tab="rutin" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 transition">
-          <span>🗓️</span><span>Rutin, Aset & Piutang</span>
+        <button onclick="switchTab('rutin')" data-tab="rutin" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 transition">
+          <span>⏱️</span><span>Rutin, Aset &amp; Piutang</span>
         </button>
-        <button onclick="switchTab('pengguna')" data-tab="pengguna" id="navPengguna" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 transition">
-          <span>👥</span><span>Pengguna & Identitas</span>
+        <button id="navPengguna" onclick="switchTab('pengguna')" data-tab="pengguna" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 transition">
+          <span>🔐</span><span>Pengguna &amp; Identitas</span>
         </button>
       </nav>
     </div>
 
-    <div class="p-4 border-t border-slate-100 space-y-2">
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-        <div id="userDisplayName" class="text-xs font-bold text-slate-900 truncate">-</div>
-        <div id="userRoleBadge" class="inline-block mt-1 px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 text-[10px] font-bold">-</div>
+    <div class="p-4 border-t border-slate-800 space-y-3">
+      <div class="p-3 rounded-xl bg-slate-800/80 text-xs">
+        <div id="userDisplayName" class="font-bold text-white truncate">-</div>
+        <div class="flex items-center justify-between mt-1">
+          <span id="userRoleBadge" class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold">-</span>
+          <span id="syncStatusText" class="text-[10px] text-emerald-400">Siap</span>
+        </div>
       </div>
-      <button onclick="logout()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-100 transition">
-        Keluar Aplikasi
-      </button>
+      <div class="flex gap-2">
+        <button onclick="syncData()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">↻ Sinkron</button>
+        <button onclick="logout()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-semibold text-rose-300 transition">Keluar</button>
+      </div>
     </div>
   </aside>
 
-  <!-- MAIN AREA -->
   <div class="flex-1 flex flex-col min-w-0">
-    <!-- TOP BAR -->
-    <header class="no-print bg-white/90 backdrop-blur border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+    <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 px-4 md:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <div class="text-[11px] text-slate-400 font-medium">Desa Wuliwutik • Kec. Nita • Kab. Sikka</div>
         <h2 id="pageTitle" class="text-lg font-extrabold text-slate-900">Dashboard Keuangan</h2>
+        <p class="text-xs text-slate-500">Budidaya Cabai Keriting Laju F1 (3.000 Pohon) &amp; Konsolidasi BUM Desa</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="filterEntitas" onchange="renderAll()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white text-slate-700">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <select id="filterEntitas" onchange="renderAll()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">
           <option value="ALL">Gabungan (Konsolidasian)</option>
-          <option value="Kantor Pusat">Kantor Pusat</option>
-          <option value="Unit Usaha Budidaya Cabai">Unit Budidaya Cabai (3.000 Pohon)</option>
         </select>
 
-        <select id="filterPeriode" onchange="renderAll()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white text-slate-700">
-          <option value="ALL">Semua Periode (2026)</option>
+        <select id="filterPeriode" onchange="renderAll()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">
+          <option value="ALL">Tahun Buku 2026 (Semua)</option>
           <option value="2026-01">Januari 2026</option>
           <option value="2026-02">Februari 2026</option>
+          <option value="2026-03">Maret 2026</option>
         </select>
 
-        <button onclick="syncData()" id="btnSync" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-          <span>🔄</span><span id="syncStatusText">Siap</span>
-        </button>
-
-        <button onclick="openJurnalModal()" data-write-only="true" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm">
+        <button data-write-only="true" onclick="openJurnalModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
           + Catat Transaksi
         </button>
       </div>
     </header>
 
-    <!-- CONTENT CONTAINER -->
-    <main class="p-5 space-y-5 flex-1">
+    <main class="p-4 md:p-7 space-y-6 max-w-[1440px] w-full mx-auto">
 
       <!-- TAB 1: DASHBOARD -->
-      <section id="tab-dashboard" class="space-y-5">
-        <div class="rounded-2xl bg-gradient-to-r from-[#1E1B4B] via-indigo-900 to-blue-700 text-white p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-md">
-          <div>
-            <div class="text-xs font-semibold text-blue-200">Unit Usaha Budidaya Cabai Keriting Laju F1 • 3.000 Pohon</div>
-            <h3 class="text-xl font-extrabold mt-1">Pencatatan Real-Time & Konsolidasi Otomatis</h3>
-            <p class="text-xs text-blue-100 mt-1 max-w-2xl">Setiap jurnal terhubung langsung ke Buku Besar, Neraca Konsolidasian (eliminasi otomatis akun RK Pusat & RK Unit), Laporan Laba Rugi, Arus Kas, serta arsip bukti Google Drive.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 shrink-0" data-write-only="true">
-            <button onclick="resetAndLoadDummyCabai()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 transition">
-              🌱 Reset Data Dummy Cabai (3.000 Pohon)
-            </button>
-            <button onclick="openJurnalModal()" class="px-4 py-2 rounded-xl bg-white text-blue-900 hover:bg-blue-50 text-xs font-extrabold shadow">
-              + Catat Transaksi
-            </button>
-          </div>
-        </div>
-
+      <section id="tab-dashboard" class="space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <div class="card-fintech p-5">
-            <div class="text-xs font-semibold text-slate-500">Total Kas & Setara Kas</div>
-            <div id="kpiKas" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">Rp0</div>
-            <div class="text-[11px] text-emerald-600 font-semibold mt-2">Kas Tunai + Kas di Bank NTT</div>
-          </div>
-          <div class="card-fintech p-5">
-            <div class="text-xs font-semibold text-slate-500">Laba / Rugi Periode Berjalan</div>
-            <div id="kpiLaba" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">Rp0</div>
-            <div id="kpiLabaSub" class="text-[11px] text-slate-500 font-medium mt-2">Pendapatan dikurangi HPP & Beban</div>
-          </div>
-          <div class="card-fintech p-5">
-            <div class="text-xs font-semibold text-slate-500">Total Aset (Setelah Eliminasi RK)</div>
-            <div id="kpiAset" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">Rp0</div>
-            <div class="text-[11px] text-blue-600 font-semibold mt-2">Aset Lancar + Aset Tetap Neto</div>
-          </div>
-          <div class="card-fintech p-5">
-            <div class="text-xs font-semibold text-slate-500">Total Kewajiban & Ekuitas</div>
-            <div id="kpiPasiva" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">Rp0</div>
-            <div id="kpiBalanceBadge" class="text-[11px] text-emerald-600 font-bold mt-2">✓ Neraca Seimbang (D = K)</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 card-fintech p-5">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <h4 class="font-bold text-slate-900 text-sm">Dompet, Rekening Bank & Saldo RK</h4>
-                <p class="text-xs text-slate-500">Posisi kas & akun resiprokal antar entitas</p>
-              </div>
-              <button onclick="switchTab('dompet')" class="text-xs font-bold text-blue-600 hover:underline">Lihat Rincian →</button>
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Saldo Kas &amp; Bank</span>
+              <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">Rp</span>
             </div>
-            <div id="walletCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="kpiKas" class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">Rp0</div>
+            <div class="text-[11px] text-slate-400 mt-1">Kas Tunai + Kas di Bank NTT</div>
           </div>
 
-          <div class="lg:col-span-5 card-fintech p-5" data-write-only="true">
-            <h4 class="font-bold text-slate-900 text-sm">Catat Cepat Budidaya Cabai</h4>
-            <p class="text-xs text-slate-500 mb-3">Otomatis membentuk jurnal double-entry seimbang</p>
-            <form id="quickEntryForm" class="space-y-3">
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="applyQuickChip('4.2.01.01','1.1.01.01','Penjualan Panen Cabai Keriting Laju F1','Unit Usaha Budidaya Cabai')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-100">+ Panen & Jual Cabai</button>
-                <button type="button" onclick="applyQuickChip('1.1.05.02','1.1.01.02','Pembelian Pupuk & Pestisida Laju F1','Unit Usaha Budidaya Cabai')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold hover:bg-amber-100">- Pupuk & Saprodi</button>
-                <button type="button" onclick="applyQuickChip('1.1.05.03','1.1.01.01','Upah Tenaga Kerja Perawatan 3.000 Pohon','Unit Usaha Budidaya Cabai')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold hover:bg-blue-100">- Upah Kebun</button>
-                <button type="button" onclick="applyQuickChip('6.1.02.01','1.1.01.01','Pembelian ATK & Administrasi Kantor','Kantor Pusat')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold hover:bg-slate-200">- Operasional Kantor</button>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="text-[11px] font-semibold text-slate-600">Tanggal</label>
-                  <input id="qeTanggal" type="date" value="2026-02-28" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
-                </div>
-                <div>
-                  <label class="text-[11px] font-semibold text-slate-600">Nominal (Rp)</label>
-                  <input id="qeNominal" type="number" min="1" required placeholder="500000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="text-[11px] font-semibold text-slate-600">Akun Debit</label>
-                  <select id="qeDebit" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs"></select>
-                </div>
-                <div>
-                  <label class="text-[11px] font-semibold text-slate-600">Akun Kredit</label>
-                  <select id="qeKredit" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs"></select>
-                </div>
-              </div>
-              <input id="qeUnit" type="hidden" value="Unit Usaha Budidaya Cabai" />
-              <div>
-                <input id="qeUraian" type="text" required placeholder="Uraian singkat transaksi..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
-              </div>
-              <button type="submit" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
-                Simpan Transaksi Cepat
-              </button>
-            </form>
+          <div class="card-fintech p-5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Laba / (Rugi) Bersih</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">↗</span>
+            </div>
+            <div id="kpiLaba" class="text-2xl font-extrabold text-emerald-700 mt-2 tabular-nums">Rp0</div>
+            <div class="text-[11px] text-slate-400 mt-1">Pendapatan − HPP − Beban Usaha</div>
+          </div>
+
+          <div class="card-fintech p-5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Total Aset</span>
+              <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">🏛</span>
+            </div>
+            <div id="kpiAset" class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">Rp0</div>
+            <div class="text-[11px] text-slate-400 mt-1">Aset Lancar + Aset Tetap (Neto)</div>
+          </div>
+
+          <div class="card-fintech p-5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Kewajiban + Ekuitas</span>
+              <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">⚖</span>
+            </div>
+            <div id="kpiPasiva" class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">Rp0</div>
+            <div id="kpiBalanceBadge" class="text-[11px] font-bold mt-1 text-emerald-600">Memeriksa keseimbangan...</div>
           </div>
         </div>
+
+        <div id="walletCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-5 card-fintech p-5">
-            <h4 class="font-bold text-slate-900 text-sm">Overview Arus Kas Bulanan</h4>
-            <p class="text-xs text-slate-500 mb-3">Arus kas masuk vs keluar (Januari – Februari 2026)</p>
-            <div class="h-60">
-              <canvas id="cashflowChart"></canvas>
-            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Arus Kas Masuk vs Keluar</h3>
+            <p class="text-xs text-slate-500 mb-4">Pergerakan kas operasional &amp; unit usaha</p>
+            <div class="h-64"><canvas id="cashflowChart"></canvas></div>
           </div>
 
           <div class="lg:col-span-7 card-fintech p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h4 class="font-bold text-slate-900 text-sm">Transaksi Terbaru & Bukti Drive</h4>
-                <p class="text-xs text-slate-500">Klik ikon berkas untuk membuka bukti transaksi di Google Drive</p>
+                <h3 class="font-bold text-slate-900 text-sm">Transaksi Terakhir &amp; Bukti Drive</h3>
+                <p class="text-xs text-slate-500">Riwayat jurnal terverifikasi beserta tautan bukti transaksi</p>
               </div>
-              <button onclick="switchTab('transaksi')" class="text-xs font-bold text-blue-600 hover:underline">Semua Jurnal →</button>
+              <button onclick="switchTab('transaksi')" class="text-xs font-bold text-blue-600 hover:underline">Lihat Semua →</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
-                <thead class="text-slate-400 border-b border-slate-100">
+                <thead class="border-b border-slate-100 text-slate-400 font-semibold">
                   <tr>
                     <th class="py-2">Tanggal / Bukti</th>
-                    <th class="py-2">Entitas</th>
+                    <th class="py-2">Unit</th>
                     <th class="py-2">Uraian</th>
-                    <th class="py-2 text-right">Nilai</th>
+                    <th class="py-2 text-right">Nominal</th>
                     <th class="py-2 text-center">Bukti</th>
                   </tr>
                 </thead>
@@ -314,6 +249,49 @@
             </div>
           </div>
         </div>
+
+        <div data-write-only="true" class="card-fintech p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Input Transaksi Cepat (Double-Entry Otomatis)</h3>
+              <p class="text-xs text-slate-500">Pilih skenario cepat Budidaya Cabai Keriting Laju F1 atau isi akun Debit &amp; Kredit secara manual</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyQuickChip('1.1.01.01','4.2.01.01','Penjualan Cabai Keriting Laju F1 tunai','Unit Usaha Budidaya Cabai')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold hover:bg-blue-100">+ Jual Cabai Tunai</button>
+              <button type="button" onclick="applyQuickChip('1.1.05.02','1.1.01.02','Pembelian benih Laju F1, mulsa & pupuk','Unit Usaha Budidaya Cabai')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold hover:bg-emerald-100">+ Beli Saprodi</button>
+              <button type="button" onclick="applyQuickChip('1.1.05.03','1.1.01.01','Pembayaran upah tenaga kerja kebun cabai','Unit Usaha Budidaya Cabai')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold hover:bg-amber-100">+ Upah Kebun</button>
+            </div>
+          </div>
+
+          <form id="quickEntryForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end text-xs">
+            <div>
+              <label class="font-semibold text-slate-600">Tanggal</label>
+              <input id="qeTanggal" type="date" value="2026-02-28" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200" />
+            </div>
+            <div>
+              <label class="font-semibold text-slate-600">Unit Usaha</label>
+              <select id="qeUnit" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200"></select>
+            </div>
+            <div>
+              <label class="font-semibold text-slate-600">Akun Debit</label>
+              <select id="qeDebit" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200"></select>
+            </div>
+            <div>
+              <label class="font-semibold text-slate-600">Akun Kredit</label>
+              <select id="qeKredit" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200"></select>
+            </div>
+            <div>
+              <label class="font-semibold text-slate-600">Nominal (Rp)</label>
+              <input id="qeNominal" type="number" min="1" required placeholder="550000" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200" />
+            </div>
+            <div>
+              <button type="submit" class="w-full py-2 px-4 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold transition">Simpan Jurnal</button>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-6">
+              <input id="qeUraian" type="text" required placeholder="Uraian transaksi (contoh: Penjualan 10 kg Cabai Keriting Laju F1 panen ke-2)" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+            </div>
+          </form>
+        </div>
       </section>
 
       <!-- TAB 2: TRANSAKSI & JURNAL -->
@@ -321,44 +299,42 @@
         <div class="card-fintech p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h3 class="font-bold text-slate-900">Buku Jurnal Umum, Penyesuaian & Penutup</h3>
-              <p class="text-xs text-slate-500">Sesuai standar penomoran bukti auditable Kepmendesa PDTT No. 136 Tahun 2022</p>
+              <h3 class="font-bold text-slate-900">Buku Jurnal Umum, Penyesuaian &amp; Saldo Awal</h3>
+              <p class="text-xs text-slate-500">Setiap baris jurnal terhubung ke nomor bukti auditable dan arsip Google Drive</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <select id="filterJenisJurnal" onchange="renderJurnalTable()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold">
+            <div class="flex items-center gap-2">
+              <select id="filterJenisJurnal" onchange="renderJurnalTable()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
                 <option value="ALL">Semua Jenis Jurnal</option>
                 <option value="Saldo Awal">Saldo Awal</option>
-                <option value="Transaksi">Transaksi Berjalan</option>
-                <option value="Penyesuaian">Jurnal Penyesuaian</option>
-                <option value="Penutup">Jurnal Penutup</option>
+                <option value="Transaksi">Transaksi</option>
+                <option value="Penyesuaian">Penyesuaian</option>
+                <option value="Penutup">Penutup</option>
               </select>
-              <button onclick="openJurnalModal()" data-write-only="true" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">
-                + Tambah Entri Jurnal
-              </button>
+              <button data-write-only="true" onclick="openJurnalModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">+ Jurnal + Bukti Drive</button>
             </div>
           </div>
 
           <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left">
+            <table class="w-full text-xs text-left border-collapse">
               <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
                 <tr>
                   <th class="p-2.5">Tanggal</th>
                   <th class="p-2.5">No. Bukti</th>
                   <th class="p-2.5">Jenis</th>
-                  <th class="p-2.5">Entitas</th>
-                  <th class="p-2.5">Kode & Nama Akun</th>
+                  <th class="p-2.5">Unit Usaha</th>
+                  <th class="p-2.5">Akun (COA)</th>
                   <th class="p-2.5">Uraian</th>
-                  <th class="p-2.5 text-right">Debit (Rp)</th>
-                  <th class="p-2.5 text-right">Kredit (Rp)</th>
+                  <th class="p-2.5 text-right">Debit</th>
+                  <th class="p-2.5 text-right">Kredit</th>
                   <th class="p-2.5 text-center">Bukti Drive</th>
                 </tr>
               </thead>
               <tbody id="fullJurnalBody" class="divide-y divide-slate-100"></tbody>
-              <tfoot class="bg-slate-50 font-extrabold border-t-2 border-slate-300">
+              <tfoot class="bg-slate-50 font-extrabold border-t-2 border-slate-200">
                 <tr>
-                  <td colspan="6" class="p-2.5 text-right">TOTAL JURNAL</td>
-                  <td id="jurnalTotalDebit" class="p-2.5 text-right tabular-nums">Rp0</td>
-                  <td id="jurnalTotalKredit" class="p-2.5 text-right tabular-nums">Rp0</td>
+                  <td colspan="6" class="p-2.5 text-right">TOTAL JURNAL TAMPIL</td>
+                  <td id="jurnalTotalDebit" class="p-2.5 text-right tabular-nums text-blue-700">Rp0</td>
+                  <td id="jurnalTotalKredit" class="p-2.5 text-right tabular-nums text-indigo-700">Rp0</td>
                   <td></td>
                 </tr>
               </tfoot>
@@ -367,55 +343,109 @@
         </div>
       </section>
 
-      <!-- TAB 3: DOMPET, KAS & REKONSILIASI RK -->
-      <section id="tab-dompet" class="hidden space-y-5">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="dompetDetailCards"></div>
+      <!-- TAB 3: MANAJEMEN & TAMBAH UNIT USAHA -->
+      <section id="tab-unit_usaha" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div data-write-only="true" class="lg:col-span-5 card-fintech p-5">
+            <h3 class="font-bold text-slate-900 text-sm">Tambah Unit Usaha Baru</h3>
+            <p class="text-xs text-slate-500 mb-4">Otomatis membentuk akun resiprokal RK Unit &amp; RK Pusat serta jurnal modal kerja awal bila diisi.</p>
+            <form id="addUnitForm" class="space-y-3 text-xs">
+              <div>
+                <label class="font-semibold text-slate-700">Nama Unit Usaha</label>
+                <input id="uuNama" type="text" required placeholder="Contoh: Unit Usaha Simpan Pinjam / Toko Tani" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="font-semibold text-slate-700">Kode Bukti (Singkatan)</label>
+                  <input id="uuKode" type="text" required maxlength="6" placeholder="USP" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 uppercase" />
+                </div>
+                <div>
+                  <label class="font-semibold text-slate-700">Penanggung Jawab</label>
+                  <input id="uuPenanggungJawab" type="text" required placeholder="Nama Kepala Unit" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200" />
+                </div>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700">Keterangan / Bidang Usaha</label>
+                <input id="uuKeterangan" type="text" placeholder="Deskripsi singkat kegiatan unit usaha" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="font-semibold text-slate-700">Modal Kerja Awal (Rp)</label>
+                  <input id="uuModalAwal" type="number" min="0" value="0" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200" />
+                </div>
+                <div>
+                  <label class="font-semibold text-slate-700">Sumber Kas Kantor Pusat</label>
+                  <select id="uuSumberKas" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">
+                    <option value="1.1.01.02">1.1.01.02 - Kas di Bank NTT</option>
+                    <option value="1.1.01.01">1.1.01.01 - Kas Tunai</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">
+                + Simpan Unit Usaha
+              </button>
+            </form>
+          </div>
 
+          <div class="lg:col-span-7 card-fintech p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Daftar Unit Usaha BUM Desa</h3>
+                <p class="text-xs text-slate-500">Entitas pelaporan yang terhubung ke filter konsolidasi &amp; jurnal</p>
+              </div>
+              <span id="unitCountBadge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">0 Unit</span>
+            </div>
+            <div id="unitUsahaListContainer" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: DOMPET, KAS & RK -->
+      <section id="tab-dompet" class="hidden space-y-5">
+        <div id="dompetDetailCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         <div class="card-fintech p-5">
-          <h3 class="font-bold text-slate-900 text-sm">Rekonsiliasi Akun Resiprokal (RK Pusat vs RK Unit Usaha)</h3>
-          <p class="text-xs text-slate-500 mb-3">Pada Laporan Gabungan/Konsolidasian, saldo RK Unit Usaha di Kantor Pusat dan RK Pusat di Unit Usaha harus berjumlah sama sehingga tereliminasi menjadi Rp0.</p>
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Rekonsiliasi Rekening Koran (RK) Pusat &amp; Unit Usaha</h3>
+          <p class="text-xs text-slate-500 mb-4">Saldo RK Unit Usaha di Kantor Pusat harus sama dengan RK Pusat di Unit Usaha agar eliminasi konsolidasi nihil (Rp0)</p>
           <div id="rkReconciliationBox" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
       </section>
 
-      <!-- TAB 4: LAPORAN KEUANGAN KEPMENDESA 136/2022 -->
+      <!-- TAB 5: LAPORAN KEUANGAN -->
       <section id="tab-laporan" class="hidden space-y-4">
-        <div class="no-print card-fintech p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="no-print card-fintech p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5">
-            <button onclick="switchReport('laba_rugi')" data-rep="laba_rugi" class="rep-btn px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">1. Laba Rugi</button>
-            <button onclick="switchReport('perubahan_ekuitas')" data-rep="perubahan_ekuitas" class="rep-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">2. Perubahan Ekuitas</button>
-            <button onclick="switchReport('neraca')" data-rep="neraca" class="rep-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">3. Posisi Keuangan (Neraca)</button>
-            <button onclick="switchReport('konsolidasi')" data-rep="konsolidasi" class="rep-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">4. Kertas Kerja Gabungan</button>
-            <button onclick="switchReport('arus_kas')" data-rep="arus_kas" class="rep-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">5. Arus Kas</button>
-            <button onclick="switchReport('neraca_saldo')" data-rep="neraca_saldo" class="rep-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">6. Neraca Saldo & Buku Besar</button>
-            <button onclick="switchReport('calk')" data-rep="calk" class="rep-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">7. CaLK</button>
+            <button onclick="switchReport('laba_rugi')" data-rep="laba_rugi" class="rep-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white">Laba Rugi</button>
+            <button onclick="switchReport('perubahan_ekuitas')" data-rep="perubahan_ekuitas" class="rep-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Perubahan Ekuitas</button>
+            <button onclick="switchReport('neraca')" data-rep="neraca" class="rep-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Neraca</button>
+            <button onclick="switchReport('arus_kas')" data-rep="arus_kas" class="rep-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Arus Kas</button>
+            <button onclick="switchReport('calk')" data-rep="calk" class="rep-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">CaLK</button>
+            <button onclick="switchReport('neraca_saldo')" data-rep="neraca_saldo" class="rep-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Neraca Saldo</button>
+            <button onclick="switchReport('konsolidasi')" data-rep="konsolidasi" class="rep-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Kertas Kerja Gabungan</button>
           </div>
-          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold">
-            🖨️ Cetak / Simpan PDF
-          </button>
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">🖨 Cetak / PDF</button>
         </div>
 
-        <div id="reportOutputContainer" class="card-fintech p-6"></div>
+        <div id="reportOutputContainer" class="print-container card-fintech p-6 md:p-8"></div>
       </section>
 
-      <!-- TAB 5: RUTIN, ASET TETAP & PIUTANG -->
+      <!-- TAB 6: RUTIN, ASET & PIUTANG -->
       <section id="tab-rutin" class="hidden space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="card-fintech p-5">
-            <h3 class="font-bold text-slate-900 text-sm">Daftar Aset Tetap & Penyusutan Garis Lurus</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Daftar Aset Tetap &amp; Penyusutan Garis Lurus</h3>
             <p class="text-xs text-slate-500 mb-3">Metode garis lurus tanpa nilai residu (Harga Perolehan / Masa Manfaat Bulan)</p>
             <div id="asetTableContainer" class="overflow-x-auto"></div>
           </div>
 
           <div class="card-fintech p-5">
-            <h3 class="font-bold text-slate-900 text-sm">Kualitas Piutang & Penyisihan Piutang Tak Tertagih</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Kualitas Piutang &amp; Penyisihan Piutang Tak Tertagih</h3>
             <p class="text-xs text-slate-500 mb-3">Penilaian kualitas piutang hasil penjualan Cabai Keriting Laju F1</p>
             <div id="piutangTableContainer" class="overflow-x-auto"></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 6: PENGGUNA & IDENTITAS -->
+      <!-- TAB 7: PENGGUNA & IDENTITAS -->
       <section id="tab-pengguna" class="hidden space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-5 card-fintech p-5">
@@ -455,8 +485,8 @@
 
           <div class="lg:col-span-7 card-fintech p-5 space-y-4">
             <div>
-              <h3 class="font-bold text-slate-900 text-sm">Manajemen Pengguna & Generator SHA-256</h3>
-              <p class="text-xs text-slate-500">Kata sandi otomatis di-hash SHA-256 (64 karakter hex) sebelum disimpan.</p>
+              <h3 class="font-bold text-slate-900 text-sm">Manajemen Pengguna &amp; Generator SHA-256</h3>
+              <p class="text-xs text-slate-500">Kata sandi otomatis di-hash SHA-256 (64 karakter hex) sebelum dikirim ke backend.</p>
             </div>
             <form id="addUserForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
               <input id="newUsername" type="text" required placeholder="Username baru" class="px-3 py-2 rounded-lg border border-slate-200 bg-white" />
@@ -529,10 +559,7 @@
         </div>
         <div>
           <label class="font-semibold text-slate-700">Entitas / Unit Usaha</label>
-          <select id="mjUnit" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">
-            <option value="Unit Usaha Budidaya Cabai">Unit Usaha Budidaya Cabai</option>
-            <option value="Kantor Pusat">Kantor Pusat</option>
-          </select>
+          <select id="mjUnit" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200"></select>
         </div>
       </div>
 
@@ -564,35 +591,40 @@
       <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
         <label class="font-bold text-blue-900 block mb-1">Lampiran Bukti Transaksi (Otomatis Unggah ke Google Drive)</label>
         <input id="mjFile" type="file" accept=".pdf,.jpg,.jpeg,.png" class="text-xs text-slate-600" />
-        <p class="text-[11px] text-slate-500 mt-1">Format: Kuitansi/Nota/Struk/Faktur (PDF, JPG, PNG). Disimpan otomatis ke folder tahun & unit usaha.</p>
+        <p class="text-[11px] text-slate-500 mt-1">Format: Kuitansi/Nota/Struk/Faktur (PDF, JPG, PNG). Disimpan otomatis ke folder tahun &amp; unit usaha.</p>
       </div>
 
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeJurnalModal()" class="px-4 py-2 rounded-xl border border-slate-200 font-semibold">Batal</button>
-        <button type="submit" id="mjSubmitBtn" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">Simpan Jurnal & Unggah Bukti</button>
+        <button type="submit" id="mjSubmitBtn" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">Simpan Jurnal &amp; Unggah Bukti</button>
       </div>
     </form>
   </div>
 </div>
 
 <script>
-// ==================== URL WEB APP GOOGLE APPS SCRIPT TERTANAM ====================
-const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbygNcVM21R9H00t2D2OjH1hMteQqMFICd4DBIGx7Q_mACdz5pkVPKf-f1AV9N8KcE_MWQ/exec';
+// ==================== URL WEB APP GOOGLE APPS SCRIPT ====================
+const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwAW2mLceskXujdn4LcVKyygThkrpGi2xd0xZ_pHcb61hljfsMjKjD1LWlTzsALXObBWg/exec';
 
 function getActiveGasUrl() {
-  const clean = (DEFAULT_GAS_WEB_APP_URL || '').trim();
-  if (!clean || clean.startsWith('https://script.google.com/macros/s/AKfycbygNcVM21R9H00t2D2OjH1hMteQqMFICd4DBIGx7Q_mACdz5pkVPKf-f1AV9N8KcE_MWQ/exec')) return '';
-  return clean;
+  return (DEFAULT_GAS_WEB_APP_URL || '').trim();
 }
 
-// ==================== STATE & SEED DATA LOKAL ====================
 let STATE = {
   gasUrl: getActiveGasUrl(),
   currentUser: null,
   activeTab: 'dashboard',
   activeReport: 'laba_rugi',
   chartInstance: null,
-  db: null
+  db: {
+    identitas: {},
+    unit_usaha: [],
+    coa: [],
+    users: [],
+    jurnal: [],
+    aset: [],
+    piutang: []
+  }
 };
 
 async function sha256Hex(message) {
@@ -602,198 +634,94 @@ async function sha256Hex(message) {
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function buildDefaultCabaiDB() {
-  const users = [
-    { user_id: 'USR-001', username: 'admin_bendahara', password_sha256: await sha256Hex('admin123'), nama_lengkap: 'Bendahara BUM Desa Bukit Keling', role: 'Admin/Bendahara', unit_usaha: 'Semua Unit', status_aktif: 'AKTIF' },
-    { user_id: 'USR-002', username: 'direktur_bumdes', password_sha256: await sha256Hex('direktur123'), nama_lengkap: 'Yohanes Bosco Moat (Direktur)', role: 'Direktur', unit_usaha: 'Semua Unit', status_aktif: 'AKTIF' },
-    { user_id: 'USR-003', username: 'kepala_desa', password_sha256: await sha256Hex('kades123'), nama_lengkap: 'Kepala Desa Wuliwutik (Penasihat)', role: 'Kepala Desa', unit_usaha: 'Semua Unit', status_aktif: 'AKTIF' },
-    { user_id: 'USR-004', username: 'pengawas', password_sha256: await sha256Hex('pengawas123'), nama_lengkap: 'Petrus Nggonggo (Pengawas)', role: 'Pengawas', unit_usaha: 'Semua Unit', status_aktif: 'AKTIF' },
-    { user_id: 'USR-005', username: 'kasie_pelayanan', password_sha256: await sha256Hex('kasie123'), nama_lengkap: 'Maria Goreti Wati (Kasie Pelayanan)', role: 'Kasie Pelayanan', unit_usaha: 'Unit Usaha Budidaya Cabai', status_aktif: 'AKTIF' },
-    { user_id: 'USR-006', username: 'bpd_desa', password_sha256: await sha256Hex('bpd123'), nama_lengkap: 'Ketua & Anggota BPD Wuliwutik', role: 'BPD', unit_usaha: 'Semua Unit', status_aktif: 'AKTIF' }
-  ];
-
-  const coa = [
-    { kode_akun: '1.1.01.01', nama_akun: 'Kas Tunai', klasifikasi: 'Aset Lancar', saldo_normal: 'D', level: 'D', entitas: 'Semua' },
-    { kode_akun: '1.1.01.02', nama_akun: 'Kas di Bank NTT', klasifikasi: 'Aset Lancar', saldo_normal: 'D', level: 'D', entitas: 'Semua' },
-    { kode_akun: '1.1.03.01', nama_akun: 'Piutang Usaha', klasifikasi: 'Aset Lancar', saldo_normal: 'D', level: 'D', entitas: 'Semua' },
-    { kode_akun: '1.1.04.01', nama_akun: 'Penyisihan Piutang Usaha Tak Tertagih', klasifikasi: 'Aset Lancar', saldo_normal: 'K', level: 'D', entitas: 'Semua' },
-    { kode_akun: '1.1.05.02', nama_akun: 'Persediaan Bahan Baku & Saprodi', klasifikasi: 'Aset Lancar', saldo_normal: 'D', level: 'D', entitas: 'Unit Usaha Budidaya Cabai' },
-    { kode_akun: '1.1.05.03', nama_akun: 'Persediaan Barang Dalam Proses (Budidaya)', klasifikasi: 'Aset Lancar', saldo_normal: 'D', level: 'D', entitas: 'Unit Usaha Budidaya Cabai' },
-    { kode_akun: '1.1.05.04', nama_akun: 'Persediaan Barang Jadi (Hasil Panen)', klasifikasi: 'Aset Lancar', saldo_normal: 'D', level: 'D', entitas: 'Unit Usaha Budidaya Cabai' },
-    { kode_akun: '1.1.06.01', nama_akun: 'Alat Tulis Kantor (ATK)', klasifikasi: 'Aset Lancar', saldo_normal: 'D', level: 'D', entitas: 'Semua' },
-    { kode_akun: '1.1.99.01', nama_akun: 'RK Unit Usaha Budidaya Cabai', klasifikasi: 'Aset Lancar (Resiprokal)', saldo_normal: 'D', level: 'D', entitas: 'Kantor Pusat' },
-    { kode_akun: '1.3.03.01', nama_akun: 'Peralatan dan Mesin (Pompa Air & Sprayer)', klasifikasi: 'Aset Tetap', saldo_normal: 'D', level: 'D', entitas: 'Kantor Pusat' },
-    { kode_akun: '1.3.07.02', nama_akun: 'Akumulasi Penyusutan Peralatan dan Mesin', klasifikasi: 'Aset Tetap', saldo_normal: 'K', level: 'D', entitas: 'Kantor Pusat' },
-    { kode_akun: '2.1.01.01', nama_akun: 'Utang Usaha', klasifikasi: 'Kewajiban Jangka Pendek', saldo_normal: 'K', level: 'D', entitas: 'Semua' },
-    { kode_akun: '2.1.03.02', nama_akun: 'Utang Gaji/Upah Karyawan', klasifikasi: 'Kewajiban Jangka Pendek', saldo_normal: 'K', level: 'D', entitas: 'Semua' },
-    { kode_akun: '3.1.01.01', nama_akun: 'Penyertaan Modal Desa', klasifikasi: 'Ekuitas', saldo_normal: 'K', level: 'D', entitas: 'Kantor Pusat' },
-    { kode_akun: '3.1.02.01', nama_akun: 'Penyertaan Modal Masyarakat', klasifikasi: 'Ekuitas', saldo_normal: 'K', level: 'D', entitas: 'Kantor Pusat' },
-    { kode_akun: '3.8.01.01', nama_akun: 'RK Pusat', klasifikasi: 'Ekuitas (Resiprokal)', saldo_normal: 'K', level: 'D', entitas: 'Unit Usaha Budidaya Cabai' },
-    { kode_akun: '4.2.01.01', nama_akun: 'Pendapatan Penjualan Barang Jadi/Hasil Budidaya', klasifikasi: 'Pendapatan Usaha', saldo_normal: 'K', level: 'D', entitas: 'Unit Usaha Budidaya Cabai' },
-    { kode_akun: '5.1.01.03', nama_akun: 'Harga Pokok Penjualan Barang Jadi/Hasil Budidaya', klasifikasi: 'HPP & Produksi', saldo_normal: 'D', level: 'D', entitas: 'Unit Usaha Budidaya Cabai' },
-    { kode_akun: '6.1.01.01', nama_akun: 'Beban Gaji dan Tunjangan Bag. Adum', klasifikasi: 'Beban Administrasi & Umum', saldo_normal: 'D', level: 'D', entitas: 'Kantor Pusat' },
-    { kode_akun: '6.1.02.01', nama_akun: 'Beban Alat Tulis Kantor (ATK)', klasifikasi: 'Beban Administrasi & Umum', saldo_normal: 'D', level: 'D', entitas: 'Semua' },
-    { kode_akun: '6.1.07.01', nama_akun: 'Beban Penyisihan Piutang Tak Tertagih', klasifikasi: 'Beban Administrasi & Umum', saldo_normal: 'D', level: 'D', entitas: 'Semua' },
-    { kode_akun: '6.1.07.03', nama_akun: 'Beban Penyusutan Peralatan dan Mesin', klasifikasi: 'Beban Administrasi & Umum', saldo_normal: 'D', level: 'D', entitas: 'Kantor Pusat' }
-  ];
-
-  const drv = 'https://drive.google.com/drive/my-drive';
-  const jurnal = [
-    { id_jurnal: '1', tanggal: '2026-01-02', no_bukti: '000/01/KP/2026', jenis_jurnal: 'Saldo Awal', unit_usaha: 'Kantor Pusat', kode_akun: '1.1.01.01', nama_akun: 'Kas Tunai', debit: 15000000, kredit: 0, uraian: 'Saldo awal kas tunai BUM Desa Bukit Keling', link_bukti_drive: drv, nama_file_bukti: 'BA_Saldo_Awal_2026.pdf' },
-    { id_jurnal: '2', tanggal: '2026-01-02', no_bukti: '000/01/KP/2026', jenis_jurnal: 'Saldo Awal', unit_usaha: 'Kantor Pusat', kode_akun: '1.1.01.02', nama_akun: 'Kas di Bank NTT', debit: 85000000, kredit: 0, uraian: 'Saldo awal rekening Bank NTT', link_bukti_drive: drv, nama_file_bukti: 'Rek_Koran_Awal_2026.pdf' },
-    { id_jurnal: '3', tanggal: '2026-01-02', no_bukti: '000/01/KP/2026', jenis_jurnal: 'Saldo Awal', unit_usaha: 'Kantor Pusat', kode_akun: '1.1.06.01', nama_akun: 'Alat Tulis Kantor (ATK)', debit: 1500000, kredit: 0, uraian: 'Saldo awal ATK kantor', link_bukti_drive: drv, nama_file_bukti: 'Opname_ATK.pdf' },
-    { id_jurnal: '4', tanggal: '2026-01-02', no_bukti: '000/01/KP/2026', jenis_jurnal: 'Saldo Awal', unit_usaha: 'Kantor Pusat', kode_akun: '1.3.03.01', nama_akun: 'Peralatan dan Mesin (Pompa Air & Sprayer)', debit: 12000000, kredit: 0, uraian: 'Saldo awal pompa air alkon & hand sprayer', link_bukti_drive: drv, nama_file_bukti: 'Inventaris_Aset.pdf' },
-    { id_jurnal: '5', tanggal: '2026-01-02', no_bukti: '000/01/KP/2026', jenis_jurnal: 'Saldo Awal', unit_usaha: 'Kantor Pusat', kode_akun: '1.3.07.02', nama_akun: 'Akumulasi Penyusutan Peralatan dan Mesin', debit: 0, kredit: 1500000, uraian: 'Akumulasi penyusutan peralatan awal tahun', link_bukti_drive: drv, nama_file_bukti: 'Inventaris_Aset.pdf' },
-    { id_jurnal: '6', tanggal: '2026-01-02', no_bukti: '000/01/KP/2026', jenis_jurnal: 'Saldo Awal', unit_usaha: 'Kantor Pusat', kode_akun: '3.1.01.01', nama_akun: 'Penyertaan Modal Desa', debit: 0, kredit: 92000000, uraian: 'Penyertaan modal Pemerintah Desa Wuliwutik', link_bukti_drive: drv, nama_file_bukti: 'Perdes_Modal.pdf' },
-    { id_jurnal: '7', tanggal: '2026-01-02', no_bukti: '000/01/KP/2026', jenis_jurnal: 'Saldo Awal', unit_usaha: 'Kantor Pusat', kode_akun: '3.1.02.01', nama_akun: 'Penyertaan Modal Masyarakat', debit: 0, kredit: 20000000, uraian: 'Penyertaan modal masyarakat Desa Wuliwutik', link_bukti_drive: drv, nama_file_bukti: 'Setoran_Masyarakat.pdf' },
-
-    { id_jurnal: '8', tanggal: '2026-01-05', no_bukti: '001/01/KP/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Kantor Pusat', kode_akun: '1.1.99.01', nama_akun: 'RK Unit Usaha Budidaya Cabai', debit: 30000000, kredit: 0, uraian: 'Transfer modal kerja budidaya 3.000 pohon cabai Laju F1', link_bukti_drive: drv, nama_file_bukti: 'Transfer_Modal_UUC.pdf' },
-    { id_jurnal: '9', tanggal: '2026-01-05', no_bukti: '001/01/KP/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Kantor Pusat', kode_akun: '1.1.01.02', nama_akun: 'Kas di Bank NTT', debit: 0, kredit: 30000000, uraian: 'Transfer modal kerja ke Unit Usaha Budidaya Cabai', link_bukti_drive: drv, nama_file_bukti: 'Transfer_Modal_UUC.pdf' },
-    { id_jurnal: '10', tanggal: '2026-01-05', no_bukti: '001/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.01.02', nama_akun: 'Kas di Bank NTT', debit: 30000000, kredit: 0, uraian: 'Penerimaan modal kerja dari Kantor Pusat', link_bukti_drive: drv, nama_file_bukti: 'Transfer_Modal_UUC.pdf' },
-    { id_jurnal: '11', tanggal: '2026-01-05', no_bukti: '001/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '3.8.01.01', nama_akun: 'RK Pusat', debit: 0, kredit: 30000000, uraian: 'Kewajiban resiprokal modal kerja dari Kantor Pusat', link_bukti_drive: drv, nama_file_bukti: 'Transfer_Modal_UUC.pdf' },
-
-    { id_jurnal: '12', tanggal: '2026-01-07', no_bukti: '002/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.02', nama_akun: 'Persediaan Bahan Baku & Saprodi', debit: 2460000, kredit: 0, uraian: 'Beli 2 sachet benih Cabai Keriting Laju F1 (3.000 pohon) & 3 roll mulsa PHP', link_bukti_drive: drv, nama_file_bukti: 'Nota_Benih_LajuF1.jpg' },
-    { id_jurnal: '13', tanggal: '2026-01-07', no_bukti: '002/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.01.02', nama_akun: 'Kas di Bank NTT', debit: 0, kredit: 2460000, uraian: 'Pembayaran benih Cabai Keriting Laju F1 & mulsa', link_bukti_drive: drv, nama_file_bukti: 'Nota_Benih_LajuF1.jpg' },
-
-    { id_jurnal: '14', tanggal: '2026-01-10', no_bukti: '003/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.02', nama_akun: 'Persediaan Bahan Baku & Saprodi', debit: 3800000, kredit: 0, uraian: 'Pembelian pupuk NPK, pupuk kandang & pestisida secara kredit', link_bukti_drive: drv, nama_file_bukti: 'Faktur_Pupuk_Kredit.pdf' },
-    { id_jurnal: '15', tanggal: '2026-01-10', no_bukti: '003/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '2.1.01.01', nama_akun: 'Utang Usaha', debit: 0, kredit: 3800000, uraian: 'Utang usaha pembelian pupuk & pestisida kebun cabai', link_bukti_drive: drv, nama_file_bukti: 'Faktur_Pupuk_Kredit.pdf' },
-
-    { id_jurnal: '16', tanggal: '2026-01-15', no_bukti: '004/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.03', nama_akun: 'Persediaan Barang Dalam Proses (Budidaya)', debit: 4500000, kredit: 0, uraian: 'Pemakaian benih Laju F1, mulsa & pupuk dasar 3.000 pohon', link_bukti_drive: drv, nama_file_bukti: 'BA_Tanam_3000Pohon.pdf' },
-    { id_jurnal: '17', tanggal: '2026-01-15', no_bukti: '004/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.02', nama_akun: 'Persediaan Bahan Baku & Saprodi', debit: 0, kredit: 4500000, uraian: 'Pemakaian persediaan saprodi tanam 3.000 pohon', link_bukti_drive: drv, nama_file_bukti: 'BA_Tanam_3000Pohon.pdf' },
-    { id_jurnal: '18', tanggal: '2026-01-15', no_bukti: '004/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.03', nama_akun: 'Persediaan Barang Dalam Proses (Budidaya)', debit: 4200000, kredit: 0, uraian: 'Upah tenaga kerja olah lahan, mulsa & tanam 3.000 pohon', link_bukti_drive: drv, nama_file_bukti: 'Upah_Tanam_Cabai.pdf' },
-    { id_jurnal: '19', tanggal: '2026-01-15', no_bukti: '004/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.01.01', nama_akun: 'Kas Tunai', debit: 0, kredit: 4200000, uraian: 'Pembayaran tunai upah tanam 3.000 pohon cabai', link_bukti_drive: drv, nama_file_bukti: 'Upah_Tanam_Cabai.pdf' },
-
-    { id_jurnal: '20', tanggal: '2026-01-25', no_bukti: '005/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.03', nama_akun: 'Persediaan Barang Dalam Proses (Budidaya)', debit: 1760000, kredit: 0, uraian: 'Pemakaian pupuk susulan & pengendalian hama 3.000 pohon', link_bukti_drive: drv, nama_file_bukti: 'Kartu_Pupuk_Susulan.pdf' },
-    { id_jurnal: '21', tanggal: '2026-01-25', no_bukti: '005/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.02', nama_akun: 'Persediaan Bahan Baku & Saprodi', debit: 0, kredit: 1760000, uraian: 'Pengeluaran stok pupuk & pestisida lanjutan', link_bukti_drive: drv, nama_file_bukti: 'Kartu_Pupuk_Susulan.pdf' },
-    { id_jurnal: '22', tanggal: '2026-01-25', no_bukti: '005/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.03', nama_akun: 'Persediaan Barang Dalam Proses (Budidaya)', debit: 1540000, kredit: 0, uraian: 'Upah perawatan harian & penyiraman kebun cabai (terutang)', link_bukti_drive: drv, nama_file_bukti: 'Upah_Perawatan_Jan.pdf' },
-    { id_jurnal: '23', tanggal: '2026-01-25', no_bukti: '005/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '2.1.03.02', nama_akun: 'Utang Gaji/Upah Karyawan', debit: 0, kredit: 1540000, uraian: 'Utang upah pekerja kebun cabai akhir Januari', link_bukti_drive: drv, nama_file_bukti: 'Upah_Perawatan_Jan.pdf' },
-
-    { id_jurnal: '24', tanggal: '2026-01-28', no_bukti: '006/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '2.1.01.01', nama_akun: 'Utang Usaha', debit: 2000000, kredit: 0, uraian: 'Pelunasan sebagian utang pupuk ke Toko Tani Maumere', link_bukti_drive: drv, nama_file_bukti: 'Bayar_Utang_Pupuk.pdf' },
-    { id_jurnal: '25', tanggal: '2026-01-28', no_bukti: '006/01/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.01.02', nama_akun: 'Kas di Bank NTT', debit: 0, kredit: 2000000, uraian: 'Transfer angsuran utang pupuk', link_bukti_drive: drv, nama_file_bukti: 'Bayar_Utang_Pupuk.pdf' },
-
-    { id_jurnal: '26', tanggal: '2026-01-28', no_bukti: '002/01/KP/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Kantor Pusat', kode_akun: '6.1.01.01', nama_akun: 'Beban Gaji dan Tunjangan Bag. Adum', debit: 3500000, kredit: 0, uraian: 'Honorarium pengurus & administrasi umum Kantor Pusat', link_bukti_drive: drv, nama_file_bukti: 'Honor_Januari_2026.pdf' },
-    { id_jurnal: '27', tanggal: '2026-01-28', no_bukti: '002/01/KP/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Kantor Pusat', kode_akun: '1.1.01.02', nama_akun: 'Kas di Bank NTT', debit: 0, kredit: 3500000, uraian: 'Pembayaran honorarium Kantor Pusat BUM Desa Bukit Keling', link_bukti_drive: drv, nama_file_bukti: 'Honor_Januari_2026.pdf' },
-
-    { id_jurnal: '28', tanggal: '2026-02-15', no_bukti: '007/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.04', nama_akun: 'Persediaan Barang Jadi (Hasil Panen)', debit: 12000000, kredit: 0, uraian: 'Panen perdana 450 kg Cabai Keriting Laju F1 siap jual', link_bukti_drive: drv, nama_file_bukti: 'BA_Panen_450kg.pdf' },
-    { id_jurnal: '29', tanggal: '2026-02-15', no_bukti: '007/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.03', nama_akun: 'Persediaan Barang Dalam Proses (Budidaya)', debit: 0, kredit: 12000000, uraian: 'Konversi akumulasi biaya budidaya menjadi hasil panen siap jual', link_bukti_drive: drv, nama_file_bukti: 'BA_Panen_450kg.pdf' },
-
-    { id_jurnal: '30', tanggal: '2026-02-18', no_bukti: '008/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.01.01', nama_akun: 'Kas Tunai', debit: 16500000, kredit: 0, uraian: 'Penjualan tunai 300 kg Cabai Keriting Laju F1 @Rp55.000 (Pasar Nita)', link_bukti_drive: drv, nama_file_bukti: 'Kuitansi_Jual_Tunai.pdf' },
-    { id_jurnal: '31', tanggal: '2026-02-18', no_bukti: '008/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '4.2.01.01', nama_akun: 'Pendapatan Penjualan Barang Jadi/Hasil Budidaya', debit: 0, kredit: 16500000, uraian: 'Pendapatan penjualan tunai 300 kg Cabai Keriting Laju F1', link_bukti_drive: drv, nama_file_bukti: 'Kuitansi_Jual_Tunai.pdf' },
-
-    { id_jurnal: '32', tanggal: '2026-02-20', no_bukti: '009/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.03.01', nama_akun: 'Piutang Usaha', debit: 8250000, kredit: 0, uraian: 'Penjualan kredit 150 kg Cabai Keriting Laju F1 @Rp55.000 (UD Sumber Tani)', link_bukti_drive: drv, nama_file_bukti: 'Faktur_Jual_Kredit.pdf' },
-    { id_jurnal: '33', tanggal: '2026-02-20', no_bukti: '009/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '4.2.01.01', nama_akun: 'Pendapatan Penjualan Barang Jadi/Hasil Budidaya', debit: 0, kredit: 8250000, uraian: 'Pendapatan penjualan kredit 150 kg Cabai Keriting Laju F1', link_bukti_drive: drv, nama_file_bukti: 'Faktur_Jual_Kredit.pdf' },
-    { id_jurnal: '34', tanggal: '2026-02-20', no_bukti: '009/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '5.1.01.03', nama_akun: 'Harga Pokok Penjualan Barang Jadi/Hasil Budidaya', debit: 12000000, kredit: 0, uraian: 'Pengakuan HPP penjualan 450 kg Cabai Keriting Laju F1', link_bukti_drive: drv, nama_file_bukti: 'Kartu_Persediaan_Cabai.pdf' },
-    { id_jurnal: '35', tanggal: '2026-02-20', no_bukti: '009/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.05.04', nama_akun: 'Persediaan Barang Jadi (Hasil Panen)', debit: 0, kredit: 12000000, uraian: 'Pengurangan stok hasil panen terjual', link_bukti_drive: drv, nama_file_bukti: 'Kartu_Persediaan_Cabai.pdf' },
-
-    { id_jurnal: '36', tanggal: '2026-02-25', no_bukti: '010/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '3.8.01.01', nama_akun: 'RK Pusat', debit: 10000000, kredit: 0, uraian: 'Setoran hasil usaha panen cabai perdana ke Kantor Pusat', link_bukti_drive: drv, nama_file_bukti: 'Setor_Hasil_Cabai.pdf' },
-    { id_jurnal: '37', tanggal: '2026-02-25', no_bukti: '010/02/UUC/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.01.01', nama_akun: 'Kas Tunai', debit: 0, kredit: 10000000, uraian: 'Kas tunai disetorkan ke Kantor Pusat BUM Desa', link_bukti_drive: drv, nama_file_bukti: 'Setor_Hasil_Cabai.pdf' },
-    { id_jurnal: '38', tanggal: '2026-02-25', no_bukti: '003/02/KP/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Kantor Pusat', kode_akun: '1.1.01.01', nama_akun: 'Kas Tunai', debit: 10000000, kredit: 0, uraian: 'Penerimaan setoran hasil usaha dari Unit Usaha Budidaya Cabai', link_bukti_drive: drv, nama_file_bukti: 'Setor_Hasil_Cabai.pdf' },
-    { id_jurnal: '39', tanggal: '2026-02-25', no_bukti: '003/02/KP/2026', jenis_jurnal: 'Transaksi', unit_usaha: 'Kantor Pusat', kode_akun: '1.1.99.01', nama_akun: 'RK Unit Usaha Budidaya Cabai', debit: 0, kredit: 10000000, uraian: 'Pengurangan piutang RK Unit Usaha Budidaya Cabai', link_bukti_drive: drv, nama_file_bukti: 'Setor_Hasil_Cabai.pdf' },
-
-    { id_jurnal: '40', tanggal: '2026-02-28', no_bukti: 'ADJ-01/02/KP/2026', jenis_jurnal: 'Penyesuaian', unit_usaha: 'Kantor Pusat', kode_akun: '6.1.07.03', nama_akun: 'Beban Penyusutan Peralatan dan Mesin', debit: 500000, kredit: 0, uraian: 'Penyusutan pompa air alkon & hand sprayer (Jan-Feb 2026)', link_bukti_drive: drv, nama_file_bukti: 'KK_Penyusutan.pdf' },
-    { id_jurnal: '41', tanggal: '2026-02-28', no_bukti: 'ADJ-01/02/KP/2026', jenis_jurnal: 'Penyesuaian', unit_usaha: 'Kantor Pusat', kode_akun: '1.3.07.02', nama_akun: 'Akumulasi Penyusutan Peralatan dan Mesin', debit: 0, kredit: 500000, uraian: 'Akumulasi penyusutan peralatan dan mesin', link_bukti_drive: drv, nama_file_bukti: 'KK_Penyusutan.pdf' },
-    { id_jurnal: '42', tanggal: '2026-02-28', no_bukti: 'ADJ-02/02/UUC/2026', jenis_jurnal: 'Penyesuaian', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '6.1.07.01', nama_akun: 'Beban Penyisihan Piutang Tak Tertagih', debit: 412500, kredit: 0, uraian: 'Penyisihan piutang tak tertagih 5% x Rp8.250.000', link_bukti_drive: drv, nama_file_bukti: 'Analisis_Piutang.pdf' },
-    { id_jurnal: '43', tanggal: '2026-02-28', no_bukti: 'ADJ-02/02/UUC/2026', jenis_jurnal: 'Penyesuaian', unit_usaha: 'Unit Usaha Budidaya Cabai', kode_akun: '1.1.04.01', nama_akun: 'Penyisihan Piutang Usaha Tak Tertagih', debit: 0, kredit: 412500, uraian: 'Cadangan kerugian piutang usaha penjualan cabai', link_bukti_drive: drv, nama_file_bukti: 'Analisis_Piutang.pdf' }
-  ];
-
-  return {
-    identitas: {
-      nama_bumdesa: 'BUM Desa Bukit Keling',
-      jenis_lembaga: 'BUM Desa',
-      alamat: 'Desa Wuliwutik, Kecamatan Nita, Kabupaten Sikka',
-      tahun_buku: '2026',
-      periode_pelaporan: 'Januari - Februari 2026',
-      direktur: 'Yohanes Bosco Moat',
-      penasihat_kades: 'Kepala Desa Wuliwutik',
-      pengawas: 'Petrus Nggonggo',
-      kasie_pelayanan: 'Maria Goreti Wati',
-      ketua_bpd: 'Ketua BPD Desa Wuliwutik'
-    },
-    coa,
-    users,
-    jurnal,
-    aset: [
-      { id_aset: 'AST-001', kode_akun: '1.3.03.01', nama_aset: 'Pompa Air Alkon & Hand Sprayer Kebun Cabai', unit_usaha: 'Kantor Pusat', tanggal_perolehan: '2025-07-01', harga_perolehan: 12000000, masa_manfaat_bulan: 48, status: 'AKTIF' }
-    ],
-    piutang: [
-      { id_piutang: 'PIU-001', pelanggan: 'UD. Sumber Tani Maumere (Pengepul Cabai)', unit_usaha: 'Unit Usaha Budidaya Cabai', tanggal: '2026-02-20', jumlah_piutang: 8250000, kualitas: 'Lancar', persen_penyisihan: 5, keterangan: 'Penjualan 150 kg Cabai Keriting Laju F1' }
-    ]
-  };
+async function postGas(payload) {
+  const url = getActiveGasUrl();
+  if (!url) {
+    throw new Error('URL Google Apps Script belum dikonfigurasi.');
+  }
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} saat menghubungi backend.`);
+  }
+  const json = await res.json();
+  if (!json || json.ok === false) {
+    throw new Error(json?.message || 'Backend mengembalikan status gagal.');
+  }
+  return json;
 }
 
-// ==================== INIT & LOGIN ====================
-window.addEventListener('DOMContentLoaded', async () => {
-  STATE.gasUrl = getActiveGasUrl();
-  const saved = localStorage.getItem('bumdes_sandbox_db');
-  STATE.db = saved ? JSON.parse(saved) : await buildDefaultCabaiDB();
-  saveLocalDB();
+async function getGas(params = {}) {
+  const url = getActiveGasUrl();
+  if (!url) {
+    throw new Error('URL Google Apps Script belum dikonfigurasi.');
+  }
+  const qs = new URLSearchParams(params).toString();
+  const res = await fetch(`${url}${qs ? `?${qs}` : ''}`);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} saat mengambil data dari backend.`);
+  }
+  const json = await res.json();
+  if (!json || json.ok === false) {
+    throw new Error(json?.message || 'Gagal memuat data dari backend.');
+  }
+  return json;
+}
+
+// ==================== LOGIN & SINKRONISASI BACKEND ====================
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errBox = document.getElementById('loginError');
+  const submitBtn = document.getElementById('loginSubmitBtn');
+  errBox.classList.add('hidden');
+
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Memverifikasi SHA-256...';
+
+  try {
+    const hash = await sha256Hex(password);
+    const json = await postGas({
+      action: 'login',
+      username,
+      password_sha256: hash
+    });
+
+    if (!json.user) {
+      throw new Error('Data pengguna tidak ditemukan pada respons backend.');
+    }
+
+    STATE.currentUser = json.user;
+    await syncData();
+    enterApp();
+  } catch (err) {
+    errBox.textContent = err.message || 'Gagal masuk. Periksa username, kata sandi, atau koneksi backend.';
+    errBox.classList.remove('hidden');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Masuk & Verifikasi SHA-256';
+  }
 });
-
-function saveLocalDB() {
-  localStorage.setItem('bumdes_sandbox_db', JSON.stringify(STATE.db));
-}
 
 function fillDemoCreds(u, p) {
   document.getElementById('loginUsername').value = u;
   document.getElementById('loginPassword').value = p;
 }
 
-document.getElementById('loginForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const errBox = document.getElementById('loginError');
-  errBox.classList.add('hidden');
-
-  const username = document.getElementById('loginUsername').value.trim();
-  const password = document.getElementById('loginPassword').value;
-  const hash = await sha256Hex(password);
-  const gasUrl = getActiveGasUrl();
-  STATE.gasUrl = gasUrl;
-
-  if (gasUrl) {
-    try {
-      const res = await fetch(gasUrl, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'login', username, password_sha256: hash })
-      });
-      const json = await res.json();
-      if (!json.ok) {
-        errBox.textContent = json.error || 'Gagal login ke server Apps Script.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-      STATE.currentUser = json.user;
-      await syncData();
-      enterApp();
-      return;
-    } catch (err) {
-      errBox.textContent = 'Koneksi ke Google Apps Script gagal. Periksa URL Web App tertanam pada kode.';
-      errBox.classList.remove('hidden');
-      return;
-    }
-  }
-
-  // Mode Sandbox Lokal (SHA-256)
-  const found = STATE.db.users.find(
-    u => u.username.toLowerCase() === username.toLowerCase() && u.password_sha256.toLowerCase() === hash
-  );
-  if (!found) {
-    errBox.textContent = 'Username atau kata sandi tidak cocok (verifikasi SHA-256 gagal).';
-    errBox.classList.remove('hidden');
-    return;
-  }
-  STATE.currentUser = found;
-  enterApp();
-});
-
 function enterApp() {
   document.getElementById('loginScreen').classList.add('hidden');
   document.getElementById('appShell').classList.remove('hidden');
 
   const u = STATE.currentUser;
-  document.getElementById('userDisplayName').textContent = u.nama_lengkap;
-  document.getElementById('userRoleBadge').textContent = u.role;
-  document.getElementById('sidebarBumdesName').textContent = STATE.db.identitas.nama_bumdesa || 'BUM Desa Bukit Keling';
-  document.getElementById('syncStatusText').textContent = STATE.gasUrl ? 'Google Sheets' : 'Sandbox Lokal';
+  document.getElementById('userDisplayName').textContent = u.nama_lengkap || u.username;
+  document.getElementById('userRoleBadge').textContent = u.role || 'Pengguna';
+  document.getElementById('sidebarBumdesName').textContent = STATE.db.identitas?.nama_bumdesa || 'BUM Desa Bukit Keling';
+  document.getElementById('syncStatusText').textContent = 'Tersinkron ✓';
 
   const isAdmin = u.role === 'Admin/Bendahara';
   document.querySelectorAll('[data-write-only="true"]').forEach(el => {
@@ -801,8 +729,12 @@ function enterApp() {
   });
   document.getElementById('navPengguna').style.display = isAdmin ? 'flex' : 'none';
 
+  refreshUnitDropdowns();
   if (u.role === 'Kasie Pelayanan' && u.unit_usaha && u.unit_usaha !== 'Semua Unit') {
-    document.getElementById('filterEntitas').value = u.unit_usaha;
+    const filterEl = document.getElementById('filterEntitas');
+    if ([...filterEl.options].some(o => o.value === u.unit_usaha)) {
+      filterEl.value = u.unit_usaha;
+    }
   }
 
   populateCoaDropdowns();
@@ -817,42 +749,153 @@ function logout() {
 }
 
 async function syncData() {
-  if (!STATE.gasUrl) {
-    renderAll();
-    return;
-  }
-  document.getElementById('syncStatusText').textContent = 'Sinkron...';
+  const statusEl = document.getElementById('syncStatusText');
+  if (statusEl) statusEl.textContent = 'Sinkron...';
   try {
-    const res = await fetch(`${STATE.gasUrl}?action=getAllData`);
-    const json = await res.json();
-    if (json.ok) {
-      STATE.db.identitas = json.identitas;
-      STATE.db.coa = json.coa;
-      STATE.db.users = json.users;
-      STATE.db.jurnal = json.jurnal;
-      STATE.db.aset = json.aset;
-      STATE.db.piutang = json.piutang;
-      saveLocalDB();
-      document.getElementById('syncStatusText').textContent = 'Tersinkron ✓';
-      populateCoaDropdowns();
-      renderAll();
-    }
-  } catch (e) {
-    document.getElementById('syncStatusText').textContent = 'Gagal Sinkron';
+    const json = await getGas({ action: 'getAllData' });
+    STATE.db = {
+      identitas: json.identitas || {},
+      unit_usaha: Array.isArray(json.unit_usaha) ? json.unit_usaha : [],
+      coa: Array.isArray(json.coa) ? json.coa : [],
+      users: Array.isArray(json.users) ? json.users : [],
+      jurnal: Array.isArray(json.jurnal) ? json.jurnal : [],
+      aset: Array.isArray(json.aset) ? json.aset : [],
+      piutang: Array.isArray(json.piutang) ? json.piutang : []
+    };
+    refreshUnitDropdowns();
+    populateCoaDropdowns();
+    populateIdentitasForm();
+    if (statusEl) statusEl.textContent = 'Tersinkron ✓';
+    if (STATE.currentUser) renderAll();
+  } catch (err) {
+    if (statusEl) statusEl.textContent = 'Gagal Sinkron';
+    throw err;
   }
 }
 
-async function resetAndLoadDummyCabai() {
-  if (!confirm('Reset dan muat ulang seluruh data uji coba Budidaya Cabai Keriting Laju F1 (3.000 Pohon)?')) return;
-  if (STATE.gasUrl) {
-    await fetch(STATE.gasUrl, { method: 'POST', body: JSON.stringify({ action: 'seedDummyCabai', reset: true }) });
-    await syncData();
-  } else {
-    STATE.db = await buildDefaultCabaiDB();
-    saveLocalDB();
-    renderAll();
+// ==================== MANAJEMEN UNIT USAHA ====================
+function refreshUnitDropdowns() {
+  const units = STATE.db.unit_usaha || [];
+  const filterEl = document.getElementById('filterEntitas');
+  const prevFilter = filterEl.value || 'ALL';
+
+  filterEl.innerHTML = `<option value="ALL">Gabungan (Konsolidasian)</option>` +
+    units.map(u => `<option value="${u.nama_unit}">${u.nama_unit}${u.kode_bukti && u.kode_bukti !== 'KP' ? ` (${u.kode_bukti})` : ''}</option>`).join('');
+
+  if ([...filterEl.options].some(o => o.value === prevFilter)) {
+    filterEl.value = prevFilter;
   }
-  alert('Data Dummy Budidaya Cabai Keriting Laju F1 (3.000 Pohon) berhasil dimuat!');
+
+  const unitOpts = units.map(u => `<option value="${u.nama_unit}">${u.nama_unit}</option>`).join('');
+  document.getElementById('mjUnit').innerHTML = unitOpts;
+  document.getElementById('qeUnit').innerHTML = unitOpts;
+  if (units.some(u => u.nama_unit === 'Unit Usaha Budidaya Cabai')) {
+    document.getElementById('qeUnit').value = 'Unit Usaha Budidaya Cabai';
+  }
+}
+
+document.getElementById('addUnitForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const namaUnit = document.getElementById('uuNama').value.trim();
+  const kodeBukti = document.getElementById('uuKode').value.trim().toUpperCase();
+  const penanggungJawab = document.getElementById('uuPenanggungJawab').value.trim();
+  const keterangan = document.getElementById('uuKeterangan').value.trim();
+  const modalAwal = Math.round(Number(document.getElementById('uuModalAwal').value || 0));
+  const sumberKasCode = document.getElementById('uuSumberKas').value;
+
+  if (!namaUnit || !kodeBukti) return;
+
+  if ((STATE.db.unit_usaha || []).some(u => u.nama_unit.toLowerCase() === namaUnit.toLowerCase())) {
+    alert('Unit usaha dengan nama tersebut sudah terdaftar!');
+    return;
+  }
+
+  const idx = (STATE.db.unit_usaha || []).length + 1;
+  const rkUnitCode = `1.1.99.${String(idx).padStart(2, '0')}`;
+  const rkPusatCode = `3.8.01.${String(idx).padStart(2, '0')}`;
+
+  const newUnit = {
+    id_unit: 'UNIT-' + String(idx).padStart(3, '0'),
+    nama_unit: namaUnit,
+    kode_bukti: kodeBukti,
+    penanggung_jawab: penanggungJawab,
+    keterangan: keterangan || `Unit usaha ${namaUnit}`,
+    rk_unit_kode: rkUnitCode,
+    rk_pusat_kode: rkPusatCode,
+    status: 'AKTIF'
+  };
+
+  try {
+    await postGas({ action: 'addUnitUsaha', payload: newUnit });
+
+    if (modalAwal > 0) {
+      const kasAcc = (STATE.db.coa || []).find(c => c.kode_akun === sumberKasCode) || { kode_akun: sumberKasCode, nama_akun: 'Kas di Bank NTT' };
+      const tgl = new Date().toISOString().slice(0, 10);
+      const bln = tgl.slice(5, 7);
+      const thn = tgl.slice(0, 4);
+      const noBuktiKP = `MOD-${String(idx).padStart(2, '0')}/${bln}/KP/${thn}`;
+      const noBuktiUnit = `MOD-${String(idx).padStart(2, '0')}/${bln}/${kodeBukti}/${thn}`;
+
+      await saveNewJurnalBatch({
+        tanggal: tgl,
+        no_bukti: noBuktiKP,
+        jenis_jurnal: 'Transaksi',
+        unit_usaha: 'Kantor Pusat',
+        uraian: `Penyaluran modal kerja awal ke ${namaUnit}`,
+        lines: [
+          { kode_akun: rkUnitCode, nama_akun: `RK ${namaUnit}`, debit: modalAwal, kredit: 0, unit_usaha: 'Kantor Pusat', uraian: `Modal kerja awal ${namaUnit}` },
+          { kode_akun: kasAcc.kode_akun, nama_akun: kasAcc.nama_akun, debit: 0, kredit: modalAwal, unit_usaha: 'Kantor Pusat', uraian: `Transfer modal kerja awal ke ${namaUnit}` }
+        ]
+      }, false);
+
+      await saveNewJurnalBatch({
+        tanggal: tgl,
+        no_bukti: noBuktiUnit,
+        jenis_jurnal: 'Transaksi',
+        unit_usaha: namaUnit,
+        uraian: `Penerimaan modal kerja awal dari Kantor Pusat`,
+        lines: [
+          { kode_akun: kasAcc.kode_akun, nama_akun: kasAcc.nama_akun, debit: modalAwal, kredit: 0, unit_usaha: namaUnit, uraian: `Kas modal awal dari Kantor Pusat` },
+          { kode_akun: rkPusatCode, nama_akun: 'RK Pusat', debit: 0, kredit: modalAwal, unit_usaha: namaUnit, uraian: `RK Pusat atas modal awal ${namaUnit}` }
+        ]
+      }, false);
+    }
+
+    await syncData();
+    e.target.reset();
+    alert(`Unit usaha "${namaUnit}" berhasil disimpan ke backend!`);
+  } catch (err) {
+    alert(`Gagal menyimpan unit usaha: ${err.message}`);
+  }
+});
+
+function renderUnitUsahaTab() {
+  const units = STATE.db.unit_usaha || [];
+  document.getElementById('unitCountBadge').textContent = `${units.length} Unit`;
+
+  document.getElementById('unitUsahaListContainer').innerHTML = units.map(u => {
+    const uBal = computeBalances(getFilteredJurnal(), u.nama_unit);
+    const kasUnit = (uBal['1.1.01.01']?.saldo || 0) + (uBal['1.1.01.02']?.saldo || 0);
+    return `
+      <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm text-slate-900">${u.nama_unit}</span>
+            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono text-[10px] font-bold">${u.kode_bukti || '-'}</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">${u.status || 'AKTIF'}</span>
+          </div>
+          <div class="text-xs text-slate-600 mt-1">${u.keterangan || '-'}</div>
+          <div class="text-[11px] text-slate-500 mt-1">Penanggung Jawab: <strong>${u.penanggung_jawab || '-'}</strong></div>
+        </div>
+        <div class="text-left sm:text-right shrink-0">
+          <div class="text-[11px] text-slate-500">Kas &amp; Bank Unit</div>
+          <div class="text-base font-extrabold text-slate-900 tabular-nums">${rp(kasUnit)}</div>
+          <button onclick="document.getElementById('filterEntitas').value='${u.nama_unit.replace(/'/g, "\\'")}';renderAll();switchTab('transaksi');"
+            class="mt-1 text-[11px] font-bold text-blue-600 hover:underline">Lihat Jurnal Unit →</button>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 // ==================== FORMAT & HELPER AKUNTANSI ====================
@@ -865,7 +908,7 @@ function rp(num) {
 function getFilteredJurnal() {
   const ent = document.getElementById('filterEntitas').value;
   const per = document.getElementById('filterPeriode').value;
-  return STATE.db.jurnal.filter(row => {
+  return (STATE.db.jurnal || []).filter(row => {
     const matchEnt = (ent === 'ALL') || (row.unit_usaha === ent);
     const matchPer = (per === 'ALL') || String(row.tanggal).startsWith(per);
     return matchEnt && matchPer;
@@ -874,7 +917,7 @@ function getFilteredJurnal() {
 
 function computeBalances(jurnalList, entitasMode = 'ALL') {
   const map = {};
-  STATE.db.coa.forEach(c => {
+  (STATE.db.coa || []).forEach(c => {
     map[c.kode_akun] = { ...c, debit: 0, kredit: 0, saldo: 0 };
   });
 
@@ -893,6 +936,10 @@ function computeBalances(jurnalList, entitasMode = 'ALL') {
   return map;
 }
 
+function isReciprocalCode(code) {
+  return String(code).startsWith('1.1.99.') || String(code).startsWith('3.8.01.');
+}
+
 // ==================== RENDER ALL ====================
 function renderAll() {
   const ent = document.getElementById('filterEntitas').value;
@@ -908,7 +955,7 @@ function renderAll() {
 
   Object.values(bal).forEach(a => {
     const g = a.kode_akun[0];
-    if (ent === 'ALL' && (a.kode_akun === '1.1.99.01' || a.kode_akun === '3.8.01.01')) return;
+    if (ent === 'ALL' && isReciprocalCode(a.kode_akun)) return;
 
     if (g === '1') {
       aset += (a.saldo_normal === 'D') ? a.saldo : -a.saldo;
@@ -943,6 +990,7 @@ function renderAll() {
   renderRecentTx(filtered);
   renderCashflowChart(filtered);
   renderJurnalTable();
+  renderUnitUsahaTab();
   renderDompetTab(bal);
   renderReport();
   renderRutinTab();
@@ -950,11 +998,15 @@ function renderAll() {
 }
 
 function renderWalletCards(bal) {
+  const dynamicRkCodes = Object.keys(bal).filter(isReciprocalCode);
   const wallets = [
     { title: 'Kas Tunai Gabungan', code: '1.1.01.01', bg: 'from-[#1E1B4B] to-blue-800 text-white' },
     { title: 'Kas di Bank NTT', code: '1.1.01.02', bg: 'from-blue-600 to-cyan-600 text-white' },
-    { title: 'RK Unit Budidaya Cabai (KP)', code: '1.1.99.01', bg: 'from-slate-800 to-slate-700 text-white' },
-    { title: 'RK Pusat (Unit Cabai)', code: '3.8.01.01', bg: 'from-indigo-700 to-purple-700 text-white' }
+    ...dynamicRkCodes.map((code, idx) => ({
+      title: bal[code]?.nama_akun || `Akun RK (${code})`,
+      code,
+      bg: idx % 2 === 0 ? 'from-slate-800 to-slate-700 text-white' : 'from-indigo-700 to-purple-700 text-white'
+    }))
   ];
 
   document.getElementById('walletCardsContainer').innerHTML = wallets.map(w => `
@@ -995,10 +1047,10 @@ function renderRecentTx(filtered) {
 }
 
 function renderCashflowChart(filtered) {
-  const months = ['2026-01', '2026-02'];
-  const labels = ['Januari 2026 (Tanam & Perawatan)', 'Februari 2026 (Panen & Jual Cabai)'];
-  const kasIn = [0, 0];
-  const kasOut = [0, 0];
+  const months = ['2026-01', '2026-02', '2026-03'];
+  const labels = ['Januari 2026', 'Februari 2026', 'Maret 2026'];
+  const kasIn = [0, 0, 0];
+  const kasOut = [0, 0, 0];
 
   filtered.forEach(j => {
     if (j.kode_akun === '1.1.01.01' || j.kode_akun === '1.1.01.02') {
@@ -1060,18 +1112,21 @@ function renderJurnalTable() {
 }
 
 function populateCoaDropdowns() {
-  const opts = STATE.db.coa.map(c => `<option value="${c.kode_akun}">${c.kode_akun} - ${c.nama_akun}</option>`).join('');
+  const coa = STATE.db.coa || [];
+  const opts = coa.map(c => `<option value="${c.kode_akun}">${c.kode_akun} - ${c.nama_akun}</option>`).join('');
   document.getElementById('qeDebit').innerHTML = opts;
   document.getElementById('qeKredit').innerHTML = opts;
-  document.getElementById('qeDebit').value = '1.1.01.01';
-  document.getElementById('qeKredit').value = '4.2.01.01';
+  if (coa.some(c => c.kode_akun === '1.1.01.01')) document.getElementById('qeDebit').value = '1.1.01.01';
+  if (coa.some(c => c.kode_akun === '4.2.01.01')) document.getElementById('qeKredit').value = '4.2.01.01';
 }
 
 function applyQuickChip(debitCode, kreditCode, uraian, unit) {
   document.getElementById('qeDebit').value = debitCode;
   document.getElementById('qeKredit').value = kreditCode;
   document.getElementById('qeUraian').value = uraian;
-  document.getElementById('qeUnit').value = unit;
+  if ([...document.getElementById('qeUnit').options].some(o => o.value === unit)) {
+    document.getElementById('qeUnit').value = unit;
+  }
 }
 
 document.getElementById('quickEntryForm').addEventListener('submit', async (e) => {
@@ -1079,22 +1134,33 @@ document.getElementById('quickEntryForm').addEventListener('submit', async (e) =
   const nominal = Math.round(Number(document.getElementById('qeNominal').value));
   const dCode = document.getElementById('qeDebit').value;
   const kCode = document.getElementById('qeKredit').value;
-  const dAcc = STATE.db.coa.find(c => c.kode_akun === dCode);
-  const kAcc = STATE.db.coa.find(c => c.kode_akun === kCode);
+  const dAcc = (STATE.db.coa || []).find(c => c.kode_akun === dCode);
+  const kAcc = (STATE.db.coa || []).find(c => c.kode_akun === kCode);
   const tanggal = document.getElementById('qeTanggal').value;
   const unit = document.getElementById('qeUnit').value;
   const uraian = document.getElementById('qeUraian').value;
-  const kodeUnit = unit === 'Kantor Pusat' ? 'KP' : 'UUC';
-  const noBukti = `QC-${String(STATE.db.jurnal.length + 1).padStart(3, '0')}/${tanggal.slice(5,7)}/${kodeUnit}/2026`;
+  const unitObj = (STATE.db.unit_usaha || []).find(u => u.nama_unit === unit);
+  const kodeUnit = unitObj?.kode_bukti || (unit === 'Kantor Pusat' ? 'KP' : 'UNIT');
+  const noBukti = `QC-${String((STATE.db.jurnal || []).length + 1).padStart(3, '0')}/${tanggal.slice(5,7)}/${kodeUnit}/${tanggal.slice(0,4)}`;
 
-  await saveNewJurnalBatch({
-    tanggal, no_bukti: noBukti, jenis_jurnal: 'Transaksi', unit_usaha: unit, uraian,
-    lines: [
-      { kode_akun: dCode, nama_akun: dAcc.nama_akun, debit: nominal, kredit: 0, unit_usaha: unit, uraian },
-      { kode_akun: kCode, nama_akun: kAcc.nama_akun, debit: 0, kredit: nominal, unit_usaha: unit, uraian }
-    ]
-  });
-  e.target.reset();
+  try {
+    await saveNewJurnalBatch({
+      tanggal,
+      no_bukti: noBukti,
+      jenis_jurnal: 'Transaksi',
+      unit_usaha: unit,
+      uraian,
+      diinput_oleh: STATE.currentUser?.username || '',
+      lines: [
+        { kode_akun: dCode, nama_akun: dAcc?.nama_akun || dCode, debit: nominal, kredit: 0, unit_usaha: unit, uraian },
+        { kode_akun: kCode, nama_akun: kAcc?.nama_akun || kCode, debit: 0, kredit: nominal, unit_usaha: unit, uraian }
+      ]
+    });
+    e.target.reset();
+    alert('Jurnal berhasil disimpan ke backend!');
+  } catch (err) {
+    alert(`Gagal menyimpan jurnal: ${err.message}`);
+  }
 });
 
 function openJurnalModal() {
@@ -1111,7 +1177,7 @@ function closeJurnalModal() {
 
 function addModalLine(defaultCode = '1.1.01.01', d = 0, k = 0) {
   const tbody = document.getElementById('mjLinesBody');
-  const opts = STATE.db.coa.map(c => `<option value="${c.kode_akun}" ${c.kode_akun === defaultCode ? 'selected' : ''}>${c.kode_akun} - ${c.nama_akun}</option>`).join('');
+  const opts = (STATE.db.coa || []).map(c => `<option value="${c.kode_akun}" ${c.kode_akun === defaultCode ? 'selected' : ''}>${c.kode_akun} - ${c.nama_akun}</option>`).join('');
   const tr = document.createElement('tr');
   tr.innerHTML = `
     <td class="p-2"><select class="mj-acc w-full px-2 py-1.5 rounded-lg border border-slate-200">${opts}</select></td>
@@ -1133,6 +1199,7 @@ function recalcModalSum() {
 
 document.getElementById('modalJurnalForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  const submitBtn = document.getElementById('mjSubmitBtn');
   const lines = [];
   let sumD = 0, sumK = 0;
   const unit = document.getElementById('mjUnit').value;
@@ -1140,12 +1207,12 @@ document.getElementById('modalJurnalForm').addEventListener('submit', async (e) 
 
   document.querySelectorAll('#mjLinesBody tr').forEach(tr => {
     const code = tr.querySelector('.mj-acc').value;
-    const acc = STATE.db.coa.find(c => c.kode_akun === code);
+    const acc = (STATE.db.coa || []).find(c => c.kode_akun === code);
     const d = Math.round(Number(tr.querySelector('.mj-d').value || 0));
     const k = Math.round(Number(tr.querySelector('.mj-k').value || 0));
     if (d > 0 || k > 0) {
       sumD += d; sumK += k;
-      lines.push({ kode_akun: code, nama_akun: acc.nama_akun, debit: d, kredit: k, unit_usaha: unit, uraian });
+      lines.push({ kode_akun: code, nama_akun: acc?.nama_akun || code, debit: d, kredit: k, unit_usaha: unit, uraian });
     }
   });
 
@@ -1158,56 +1225,43 @@ document.getElementById('modalJurnalForm').addEventListener('submit', async (e) 
   const fileInput = document.getElementById('mjFile');
   if (fileInput.files && fileInput.files[0]) {
     const f = fileInput.files[0];
-    const base64 = await new Promise((resolve) => {
+    const base64 = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = () => reject(new Error('Gagal membaca berkas lampiran.'));
       reader.readAsDataURL(f);
     });
     fileObj = { name: f.name, mimeType: f.type, base64 };
   }
 
-  await saveNewJurnalBatch({
-    tanggal: document.getElementById('mjTanggal').value,
-    no_bukti: document.getElementById('mjNoBukti').value,
-    jenis_jurnal: document.getElementById('mjJenis').value,
-    unit_usaha: unit,
-    uraian,
-    lines,
-    file: fileObj,
-    diinput_oleh: STATE.currentUser.username
-  });
-  closeJurnalModal();
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Menyimpan...';
+
+  try {
+    await saveNewJurnalBatch({
+      tanggal: document.getElementById('mjTanggal').value,
+      no_bukti: document.getElementById('mjNoBukti').value,
+      jenis_jurnal: document.getElementById('mjJenis').value,
+      unit_usaha: unit,
+      uraian,
+      lines,
+      file: fileObj,
+      diinput_oleh: STATE.currentUser?.username || ''
+    });
+    closeJurnalModal();
+    alert('Jurnal dan lampiran berhasil disimpan!');
+  } catch (err) {
+    alert(`Gagal menyimpan jurnal: ${err.message}`);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Simpan Jurnal & Unggah Bukti';
+  }
 });
 
-async function saveNewJurnalBatch(payload) {
-  if (STATE.gasUrl) {
-    const res = await fetch(STATE.gasUrl, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'addJurnal', payload })
-    });
-    const json = await res.json();
-    if (!json.ok) { alert(json.error); return; }
+async function saveNewJurnalBatch(payload, shouldSync = true) {
+  await postGas({ action: 'addJurnal', payload });
+  if (shouldSync) {
     await syncData();
-  } else {
-    const driveLink = payload.file ? `https://drive.google.com/drive/my-drive#uploaded_${encodeURIComponent(payload.file.name)}` : '';
-    payload.lines.forEach((l, idx) => {
-      STATE.db.jurnal.push({
-        id_jurnal: 'LOC-' + Date.now() + '-' + idx,
-        tanggal: payload.tanggal,
-        no_bukti: payload.no_bukti,
-        jenis_jurnal: payload.jenis_jurnal,
-        unit_usaha: l.unit_usaha,
-        kode_akun: l.kode_akun,
-        nama_akun: l.nama_akun,
-        debit: l.debit,
-        kredit: l.kredit,
-        uraian: l.uraian,
-        link_bukti_drive: driveLink,
-        nama_file_bukti: payload.file ? payload.file.name : ''
-      });
-    });
-    saveLocalDB();
-    renderAll();
   }
 }
 
@@ -1229,18 +1283,22 @@ function renderDompetTab(bal) {
     </div>
   `).join('');
 
-  const rkUnitDiKP = kpBal['1.1.99.01']?.saldo || 0;
-  const rkPusatDiUUC = uucBal['3.8.01.01']?.saldo || 0;
-  const selisihRK = rkUnitDiKP - rkPusatDiUUC;
+  let totalRkUnit = 0;
+  let totalRkPusat = 0;
+  Object.keys(bal).forEach(code => {
+    if (code.startsWith('1.1.99.')) totalRkUnit += (bal[code]?.saldo || 0);
+    if (code.startsWith('3.8.01.')) totalRkPusat += (bal[code]?.saldo || 0);
+  });
+  const selisihRK = totalRkUnit - totalRkPusat;
 
   document.getElementById('rkReconciliationBox').innerHTML = `
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-      <div class="text-xs text-slate-500">1.1.99.01 RK Unit Cabai (Buku Kantor Pusat)</div>
-      <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${rp(rkUnitDiKP)}</div>
+      <div class="text-xs text-slate-500">Total RK Unit Usaha (Buku Kantor Pusat)</div>
+      <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${rp(totalRkUnit)}</div>
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-      <div class="text-xs text-slate-500">3.8.01.01 RK Pusat (Buku Unit Budidaya Cabai)</div>
-      <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${rp(rkPusatDiUUC)}</div>
+      <div class="text-xs text-slate-500">Total RK Pusat (Buku Unit-Unit Usaha)</div>
+      <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${rp(totalRkPusat)}</div>
     </div>
     <div class="p-4 rounded-xl ${selisihRK === 0 ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} border">
       <div class="text-xs font-bold ${selisihRK === 0 ? 'text-emerald-800' : 'text-rose-800'}">Status Eliminasi Konsolidasi</div>
@@ -1259,7 +1317,7 @@ function switchReport(rep) {
 }
 
 function renderReport() {
-  const id = STATE.db.identitas;
+  const id = STATE.db.identitas || {};
   const jList = getFilteredJurnal();
   const bal = computeBalances(jList, 'ALL');
   const kp = computeBalances(jList, 'Kantor Pusat');
@@ -1270,7 +1328,7 @@ function renderReport() {
       <div class="text-xs font-bold uppercase tracking-widest text-blue-700">Laporan Keuangan Sesuai Kepmendesa PDTT No. 136 Tahun 2022</div>
       <h2 class="text-lg font-extrabold text-slate-900 uppercase mt-1">${id.nama_bumdesa || 'BUM Desa Bukit Keling'}</h2>
       <div class="text-xs text-slate-600">${id.alamat || 'Desa Wuliwutik, Kecamatan Nita, Kabupaten Sikka'}</div>
-      <div class="text-xs font-semibold text-slate-800 mt-1">Periode: ${id.periode_pelaporan || 'Januari - Februari 2026'}</div>
+      <div class="text-xs font-semibold text-slate-800 mt-1">Periode: ${id.periode_pelaporan || 'Tahun Buku 2026'}</div>
     </div>
   `;
 
@@ -1280,19 +1338,19 @@ function renderReport() {
         <div>Mengetahui,</div>
         <div class="font-bold">Penasihat (Kepala Desa)</div>
         <div class="h-14"></div>
-        <div class="font-bold underline">${id.penasihat_kades || 'Kepala Desa Wuliwutik'}</div>
+        <div class="font-bold underline">${id.penasihat_kades || 'Kepala Desa'}</div>
       </div>
       <div>
         <div>Diperiksa oleh,</div>
         <div class="font-bold">Pengawas BUM Desa</div>
         <div class="h-14"></div>
-        <div class="font-bold underline">${id.pengawas || 'Petrus Nggonggo'}</div>
+        <div class="font-bold underline">${id.pengawas || 'Pengawas'}</div>
       </div>
       <div>
-        <div>Desa Wuliwutik, 28 Februari 2026</div>
+        <div>Desa Wuliwutik</div>
         <div class="font-bold">Direktur BUM Desa</div>
         <div class="h-14"></div>
-        <div class="font-bold underline">${id.direktur || 'Yohanes Bosco Moat'}</div>
+        <div class="font-bold underline">${id.direktur || 'Direktur'}</div>
       </div>
     </div>
   `;
@@ -1315,20 +1373,17 @@ function renderReport() {
       <table class="w-full text-xs">
         <tbody class="divide-y divide-slate-100">
           <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">PENDAPATAN USAHA</td></tr>
-          <tr><td class="p-2 pl-6">Pendapatan Penjualan Hasil Budidaya Cabai Keriting Laju F1</td><td class="p-2 text-right tabular-nums">${rp(pendJual)}</td></tr>
+          <tr><td class="p-2 pl-6">Pendapatan Penjualan Barang Jadi / Hasil Usaha</td><td class="p-2 text-right tabular-nums">${rp(pendJual)}</td></tr>
           <tr class="font-bold"><td class="p-2">Total Pendapatan Usaha</td><td class="p-2 text-right tabular-nums">${rp(pendJual)}</td></tr>
-
-          <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">HARGA POKOK PENJUALAN & PRODUKSI</td></tr>
-          <tr><td class="p-2 pl-6">Harga Pokok Penjualan Hasil Budidaya Cabai (450 kg)</td><td class="p-2 text-right tabular-nums">(${rp(hpp)})</td></tr>
+          <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">HARGA POKOK PENJUALAN &amp; PRODUKSI</td></tr>
+          <tr><td class="p-2 pl-6">Harga Pokok Penjualan Barang Jadi / Hasil Budidaya</td><td class="p-2 text-right tabular-nums">(${rp(hpp)})</td></tr>
           <tr class="bg-blue-50/60 font-extrabold"><td class="p-2">LABA / (RUGI) KOTOR</td><td class="p-2 text-right tabular-nums">${rp(labaKotor)}</td></tr>
-
-          <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">BEBAN-BEBAN USAHA (ADMINISTRASI & UMUM)</td></tr>
+          <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">BEBAN-BEBAN USAHA (ADMINISTRASI &amp; UMUM)</td></tr>
           <tr><td class="p-2 pl-6">Beban Gaji dan Tunjangan Bagian Administrasi Umum</td><td class="p-2 text-right tabular-nums">${rp(gajiAdum)}</td></tr>
           <tr><td class="p-2 pl-6">Beban Alat Tulis Kantor (ATK)</td><td class="p-2 text-right tabular-nums">${rp(atk)}</td></tr>
           <tr><td class="p-2 pl-6">Beban Penyusutan Peralatan dan Mesin</td><td class="p-2 text-right tabular-nums">${rp(penyusutan)}</td></tr>
           <tr><td class="p-2 pl-6">Beban Penyisihan Piutang Tak Tertagih</td><td class="p-2 text-right tabular-nums">${rp(penyisihanPiutang)}</td></tr>
           <tr class="font-bold"><td class="p-2">Total Beban-Beban Usaha</td><td class="p-2 text-right tabular-nums">(${rp(totalBeban)})</td></tr>
-
           <tr class="bg-emerald-50 font-extrabold text-sm"><td class="p-3">LABA / (RUGI) BERSIH PERIODE BERJALAN</td><td class="p-3 text-right tabular-nums text-emerald-800">${rp(labaOperasi)}</td></tr>
         </tbody>
       </table>
@@ -1347,15 +1402,13 @@ function renderReport() {
       <table class="w-full text-xs">
         <tbody class="divide-y divide-slate-100">
           <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">PENYERTAAN MODAL</td></tr>
-          <tr><td class="p-2 pl-6">Penyertaan Modal Desa (Desa Wuliwutik)</td><td class="p-2 text-right tabular-nums">${rp(modalDesa)}</td></tr>
+          <tr><td class="p-2 pl-6">Penyertaan Modal Desa</td><td class="p-2 text-right tabular-nums">${rp(modalDesa)}</td></tr>
           <tr><td class="p-2 pl-6">Penyertaan Modal Masyarakat</td><td class="p-2 text-right tabular-nums">${rp(modalMasy)}</td></tr>
           <tr class="font-bold"><td class="p-2">Total Penyertaan Modal</td><td class="p-2 text-right tabular-nums">${rp(modalDesa + modalMasy)}</td></tr>
-
           <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">SALDO LABA</td></tr>
           <tr><td class="p-2 pl-6">Saldo Laba Awal Periode</td><td class="p-2 text-right tabular-nums">Rp0</td></tr>
           <tr><td class="p-2 pl-6">Laba / (Rugi) Bersih Periode Berjalan</td><td class="p-2 text-right tabular-nums">${rp(labaBerjalan)}</td></tr>
           <tr><td class="p-2 pl-6">Bagi Hasil Penyertaan Modal</td><td class="p-2 text-right tabular-nums">Rp0</td></tr>
-
           <tr class="bg-blue-50 font-extrabold text-sm"><td class="p-3">EKUITAS AKHIR PERIODE</td><td class="p-3 text-right tabular-nums text-blue-900">${rp(ekuitasAkhir)}</td></tr>
         </tbody>
       </table>
@@ -1384,7 +1437,7 @@ function renderReport() {
     const pasivaRows = [
       { kode: '2.1.01.01', nama: 'Utang Usaha', kp: kp['2.1.01.01']?.saldo || 0, uuc: uuc['2.1.01.01']?.saldo || 0, elim: 0 },
       { kode: '2.1.03.02', nama: 'Utang Gaji/Upah Karyawan', kp: 0, uuc: uuc['2.1.03.02']?.saldo || 0, elim: 0 },
-      { kode: '3.1.01.01', nama: 'Penyertaan Modal Desa Wuliwutik', kp: kp['3.1.01.01']?.saldo || 0, uuc: 0, elim: 0 },
+      { kode: '3.1.01.01', nama: 'Penyertaan Modal Desa', kp: kp['3.1.01.01']?.saldo || 0, uuc: 0, elim: 0 },
       { kode: '3.1.02.01', nama: 'Penyertaan Modal Masyarakat', kp: kp['3.1.02.01']?.saldo || 0, uuc: 0, elim: 0 },
       { kode: '3.8.01.01', nama: 'RK Pusat', kp: 0, uuc: uuc['3.8.01.01']?.saldo || 0, elim: -(uuc['3.8.01.01']?.saldo || 0) },
       { kode: '3.2.99.01', nama: 'Laba / (Rugi) Periode Berjalan', kp: labaKP, uuc: labaUUC, elim: 0 }
@@ -1397,7 +1450,7 @@ function renderReport() {
     }).join('');
 
     bodyHtml = `
-      <h3 class="font-extrabold text-center text-sm uppercase mb-4">LAPORAN POSISI KEUANGAN (NERACA) & KERTAS KERJA GABUNGAN</h3>
+      <h3 class="font-extrabold text-center text-sm uppercase mb-4">LAPORAN POSISI KEUANGAN (NERACA) &amp; KERTAS KERJA GABUNGAN</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-xs border border-slate-200">
           <thead class="bg-slate-100 font-bold">
@@ -1405,7 +1458,7 @@ function renderReport() {
               <th class="p-2 text-left">Kode</th>
               <th class="p-2 text-left">Nama Akun</th>
               <th class="p-2 text-right">Kantor Pusat</th>
-              <th class="p-2 text-right">Unit Cabai (3.000 Phn)</th>
+              <th class="p-2 text-right">Unit Cabai</th>
               <th class="p-2 text-right text-amber-800">Eliminasi RK</th>
               <th class="p-2 text-right bg-blue-50">Gabungan</th>
             </tr>
@@ -1414,36 +1467,37 @@ function renderReport() {
             <tr class="bg-slate-50 font-extrabold"><td colspan="6" class="p-2">ASET</td></tr>
             ${asetTrs}
             <tr class="bg-blue-50 font-extrabold"><td colspan="2" class="p-2">TOTAL ASET</td><td class="p-2 text-right">${rp(totAsetKP)}</td><td class="p-2 text-right">${rp(totAsetUUC)}</td><td class="p-2 text-right">${rp(totElimD)}</td><td class="p-2 text-right">${rp(totAsetGab)}</td></tr>
-            <tr class="bg-slate-50 font-extrabold"><td colspan="6" class="p-2">KEWAJIBAN & EKUITAS</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td colspan="6" class="p-2">KEWAJIBAN &amp; EKUITAS</td></tr>
             ${pasTrs}
-            <tr class="bg-emerald-50 font-extrabold"><td colspan="2" class="p-2">TOTAL KEWAJIBAN & EKUITAS</td><td class="p-2 text-right">${rp(totPasKP)}</td><td class="p-2 text-right">${rp(totPasUUC)}</td><td class="p-2 text-right">${rp(totElimK)}</td><td class="p-2 text-right">${rp(totPasGab)}</td></tr>
+            <tr class="bg-emerald-50 font-extrabold"><td colspan="2" class="p-2">TOTAL KEWAJIBAN &amp; EKUITAS</td><td class="p-2 text-right">${rp(totPasKP)}</td><td class="p-2 text-right">${rp(totPasUUC)}</td><td class="p-2 text-right">${rp(totElimK)}</td><td class="p-2 text-right">${rp(totPasGab)}</td></tr>
           </tbody>
         </table>
       </div>
     `;
   } else if (STATE.activeReport === 'arus_kas') {
-    const terimaPelanggan = 16500000;
-    const bayarPemasokUpah = -(2460000 + 4200000 + 2000000 + 3500000);
-    const arusOperasi = terimaPelanggan + bayarPemasokUpah;
-    const kasAwal = 15000000 + 85000000;
-    const kasAkhir = kasAwal + arusOperasi;
+    let kasAwal = 0, kasIn = 0, kasOut = 0;
+    jList.forEach(j => {
+      if (j.kode_akun === '1.1.01.01' || j.kode_akun === '1.1.01.02') {
+        if (j.jenis_jurnal === 'Saldo Awal') {
+          kasAwal += Number(j.debit || 0) - Number(j.kredit || 0);
+        } else {
+          kasIn += Number(j.debit || 0);
+          kasOut += Number(j.kredit || 0);
+        }
+      }
+    });
+    const arusBersih = kasIn - kasOut;
+    const kasAkhir = kasAwal + arusBersih;
 
     bodyHtml = `
       <h3 class="font-extrabold text-center text-sm uppercase mb-4">LAPORAN ARUS KAS (METODE LANGSUNG)</h3>
       <table class="w-full text-xs">
         <tbody class="divide-y divide-slate-100">
-          <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">ARUS KAS DARI AKTIVITAS OPERASI</td></tr>
-          <tr><td class="p-2 pl-6">Penerimaan Kas dari Penjualan Cabai Keriting Laju F1 (300 kg tunai)</td><td class="p-2 text-right tabular-nums">${rp(terimaPelanggan)}</td></tr>
-          <tr><td class="p-2 pl-6">Pembayaran Kas untuk Benih, Mulsa, Pupuk, Upah Tanam & Honor Adum</td><td class="p-2 text-right tabular-nums">(${rp(Math.abs(bayarPemasokUpah))})</td></tr>
-          <tr class="font-bold bg-blue-50/50"><td class="p-2">Arus Kas Bersih dari Aktivitas Operasi</td><td class="p-2 text-right tabular-nums">${rp(arusOperasi)}</td></tr>
-
-          <tr class="bg-slate-50 font-bold"><td class="p-2" colspan="2">ARUS KAS DARI AKTIVITAS INVESTASI & PENDANAAN</td></tr>
-          <tr><td class="p-2 pl-6">Perolehan / Penjualan Aset Tetap</td><td class="p-2 text-right tabular-nums">Rp0</td></tr>
-          <tr><td class="p-2 pl-6">Penambahan Penyertaan Modal / Bagi Hasil</td><td class="p-2 text-right tabular-nums">Rp0</td></tr>
-
-          <tr class="font-bold"><td class="p-2">Kenaikan / (Penurunan) Bersih Kas & Setara Kas</td><td class="p-2 text-right tabular-nums">${rp(arusOperasi)}</td></tr>
-          <tr><td class="p-2">Saldo Kas & Setara Kas Awal Periode</td><td class="p-2 text-right tabular-nums">${rp(kasAwal)}</td></tr>
-          <tr class="bg-emerald-50 font-extrabold text-sm"><td class="p-3">SALDO KAS & SETARA KAS AKHIR PERIODE</td><td class="p-3 text-right tabular-nums text-emerald-800">${rp(kasAkhir)}</td></tr>
+          <tr><td class="p-2">Saldo Kas &amp; Setara Kas Awal Periode</td><td class="p-2 text-right tabular-nums">${rp(kasAwal)}</td></tr>
+          <tr><td class="p-2">Total Kas Masuk Periode Berjalan</td><td class="p-2 text-right tabular-nums">${rp(kasIn)}</td></tr>
+          <tr><td class="p-2">Total Kas Keluar Periode Berjalan</td><td class="p-2 text-right tabular-nums">(${rp(kasOut)})</td></tr>
+          <tr class="font-bold bg-blue-50/50"><td class="p-2">Kenaikan / (Penurunan) Bersih Kas &amp; Setara Kas</td><td class="p-2 text-right tabular-nums">${rp(arusBersih)}</td></tr>
+          <tr class="bg-emerald-50 font-extrabold text-sm"><td class="p-3">SALDO KAS &amp; SETARA KAS AKHIR PERIODE</td><td class="p-3 text-right tabular-nums text-emerald-800">${rp(kasAkhir)}</td></tr>
         </tbody>
       </table>
     `;
@@ -1473,20 +1527,12 @@ function renderReport() {
       <h3 class="font-extrabold text-center text-sm uppercase mb-4">CATATAN ATAS LAPORAN KEUANGAN (CaLK)</h3>
       <div class="space-y-4 text-xs leading-relaxed text-slate-700">
         <div>
-          <h4 class="font-bold text-slate-900">A. Gambaran Umum & Pernyataan Kepatuhan</h4>
-          <p>Laporan Keuangan <strong>${id.nama_bumdesa}</strong> (${id.alamat}) disusun berdasarkan <strong>Keputusan Menteri Desa, Pembangunan Daerah Tertinggal, dan Transmigrasi Nomor 136 Tahun 2022</strong> tentang Panduan Penyusunan Laporan Keuangan Badan Usaha Milik Desa.</p>
+          <h4 class="font-bold text-slate-900">A. Gambaran Umum &amp; Pernyataan Kepatuhan</h4>
+          <p>Laporan Keuangan <strong>${id.nama_bumdesa || 'BUM Desa Bukit Keling'}</strong> (${id.alamat || 'Desa Wuliwutik, Kecamatan Nita, Kabupaten Sikka'}) disusun berdasarkan <strong>Keputusan Menteri Desa, Pembangunan Daerah Tertinggal, dan Transmigrasi Nomor 136 Tahun 2022</strong> tentang Panduan Penyusunan Laporan Keuangan Badan Usaha Milik Desa.</p>
         </div>
         <div>
-          <h4 class="font-bold text-slate-900">B. Dasar Penyusunan & Pengukuran</h4>
-          <p>Laporan keuangan disusun menggunakan <strong>basis akrual</strong> (kecuali Laporan Arus Kas) dan disajikan dalam mata uang <strong>Rupiah (Rp)</strong> berdasarkan nilai historis.</p>
-        </div>
-        <div>
-          <h4 class="font-bold text-slate-900">C. Kebijakan Akuntansi Signifikan</h4>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><strong>Persediaan & Biaya Budidaya:</strong> Biaya benih Cabai Keriting Laju F1 (3.000 pohon), mulsa, pupuk, dan tenaga kerja kebun diakumulasikan dalam Persediaan Barang Dalam Proses hingga panen siap jual (Persediaan Barang Jadi), lalu diakui sebagai Harga Pokok Penjualan saat terjual.</li>
-            <li><strong>Aset Tetap & Penyusutan:</strong> Disusutkan dengan metode garis lurus tanpa nilai residu sejak bulan berikutnya setelah perolehan.</li>
-            <li><strong>Akun Resiprokal:</strong> Saldo <code>1.1.99.01 RK Unit Usaha Budidaya Cabai</code> pada Kantor Pusat dan <code>3.8.01.01 RK Pusat</code> pada Unit Usaha telah direkonsiliasi dan dieliminasi pada Laporan Keuangan Gabungan.</li>
-          </ul>
+          <h4 class="font-bold text-slate-900">B. Dasar Penyusunan &amp; Pengukuran</h4>
+          <p>Laporan keuangan disusun menggunakan <strong>basis akrual</strong> dan disajikan dalam mata uang <strong>Rupiah (Rp)</strong> berdasarkan nilai historis yang tersimpan di backend.</p>
         </div>
       </div>
     `;
@@ -1496,18 +1542,21 @@ function renderReport() {
 }
 
 function renderRutinTab() {
+  const aset = STATE.db.aset || [];
+  const piutang = STATE.db.piutang || [];
+
   document.getElementById('asetTableContainer').innerHTML = `
     <table class="w-full text-xs text-left">
       <thead class="border-b border-slate-200 text-slate-500">
         <tr><th class="py-2">Nama Aset</th><th class="py-2">Tgl Perolehan</th><th class="py-2 text-right">Harga Perolehan</th><th class="py-2 text-right">Penyusutan/Bln</th></tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
-        ${STATE.db.aset.map(a => `
+        ${aset.map(a => `
           <tr>
             <td class="py-2 font-semibold">${a.nama_aset}</td>
             <td class="py-2">${a.tanggal_perolehan}</td>
             <td class="py-2 text-right tabular-nums">${rp(a.harga_perolehan)}</td>
-            <td class="py-2 text-right tabular-nums font-bold text-blue-700">${rp(a.harga_perolehan / a.masa_manfaat_bulan)}</td>
+            <td class="py-2 text-right tabular-nums font-bold text-blue-700">${rp((a.harga_perolehan || 0) / (a.masa_manfaat_bulan || 1))}</td>
           </tr>
         `).join('')}
       </tbody>
@@ -1520,12 +1569,12 @@ function renderRutinTab() {
         <tr><th class="py-2">Pelanggan</th><th class="py-2">Kualitas</th><th class="py-2 text-right">Nilai Piutang</th><th class="py-2 text-right">Penyisihan</th></tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
-        ${STATE.db.piutang.map(p => `
+        ${piutang.map(p => `
           <tr>
             <td class="py-2 font-semibold">${p.pelanggan}</td>
-            <td class="py-2"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">${p.kualitas} (${p.persen_penyisihan}%)</span></td>
+            <td class="py-2"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">${p.kualitas} (${p.persen_penyisihan || 0}%)</span></td>
             <td class="py-2 text-right tabular-nums">${rp(p.jumlah_piutang)}</td>
-            <td class="py-2 text-right tabular-nums font-bold text-amber-700">${rp(p.jumlah_piutang * p.persen_penyisihan / 100)}</td>
+            <td class="py-2 text-right tabular-nums font-bold text-amber-700">${rp((p.jumlah_piutang || 0) * (p.persen_penyisihan || 0) / 100)}</td>
           </tr>
         `).join('')}
       </tbody>
@@ -1534,7 +1583,7 @@ function renderRutinTab() {
 }
 
 function populateIdentitasForm() {
-  const id = STATE.db.identitas;
+  const id = STATE.db.identitas || {};
   document.getElementById('idNama').value = id.nama_bumdesa || '';
   document.getElementById('idAlamat').value = id.alamat || '';
   document.getElementById('idDirektur').value = id.direktur || '';
@@ -1545,19 +1594,23 @@ function populateIdentitasForm() {
 
 document.getElementById('identitasForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  STATE.db.identitas.nama_bumdesa = document.getElementById('idNama').value;
-  STATE.db.identitas.alamat = document.getElementById('idAlamat').value;
-  STATE.db.identitas.direktur = document.getElementById('idDirektur').value;
-  STATE.db.identitas.penasihat_kades = document.getElementById('idKades').value;
-  STATE.db.identitas.pengawas = document.getElementById('idPengawas').value;
-  STATE.db.identitas.kasie_pelayanan = document.getElementById('idKasie').value;
-  saveLocalDB();
-  document.getElementById('sidebarBumdesName').textContent = STATE.db.identitas.nama_bumdesa;
-  if (STATE.gasUrl) {
-    await fetch(STATE.gasUrl, { method: 'POST', body: JSON.stringify({ action: 'saveIdentitas', payload: STATE.db.identitas }) });
+  const payload = {
+    ...(STATE.db.identitas || {}),
+    nama_bumdesa: document.getElementById('idNama').value,
+    alamat: document.getElementById('idAlamat').value,
+    direktur: document.getElementById('idDirektur').value,
+    penasihat_kades: document.getElementById('idKades').value,
+    pengawas: document.getElementById('idPengawas').value,
+    kasie_pelayanan: document.getElementById('idKasie').value
+  };
+
+  try {
+    await postGas({ action: 'saveIdentitas', payload });
+    await syncData();
+    alert('Identitas BUM Desa berhasil disimpan ke backend!');
+  } catch (err) {
+    alert(`Gagal menyimpan identitas: ${err.message}`);
   }
-  alert('Identitas BUM Desa diperbarui!');
-  renderAll();
 });
 
 async function previewSha256(val) {
@@ -1572,38 +1625,28 @@ document.getElementById('addUserForm').addEventListener('submit', async (e) => {
   const pass = document.getElementById('newPass').value;
   const password_sha256 = await sha256Hex(pass);
 
-  const existing = STATE.db.users.find(u => u.username.toLowerCase() === username.toLowerCase());
-  if (existing) {
-    existing.nama_lengkap = nama_lengkap;
-    existing.role = role;
-    existing.password_sha256 = password_sha256;
-  } else {
-    STATE.db.users.push({
-      user_id: 'USR-' + (STATE.db.users.length + 1),
-      username, nama_lengkap, role, password_sha256, unit_usaha: 'Semua Unit', status_aktif: 'AKTIF'
+  try {
+    await postGas({
+      action: 'saveUser',
+      payload: { username, nama_lengkap, role, password_sha256, unit_usaha: 'Semua Unit', status_aktif: 'AKTIF' }
     });
+    await syncData();
+    e.target.reset();
+    document.getElementById('shaPreview').textContent = '-';
+    alert('Pengguna berhasil disimpan ke backend dengan enkripsi SHA-256!');
+  } catch (err) {
+    alert(`Gagal menyimpan pengguna: ${err.message}`);
   }
-  saveLocalDB();
-
-  if (STATE.gasUrl) {
-    await fetch(STATE.gasUrl, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'saveUser', payload: { username, nama_lengkap, role, password_sha256, unit_usaha: 'Semua Unit', status_aktif: 'AKTIF' } })
-    });
-  }
-  e.target.reset();
-  document.getElementById('shaPreview').textContent = '-';
-  renderUsersTable();
-  alert('Pengguna disimpan dengan enkripsi SHA-256!');
 });
 
 function renderUsersTable() {
-  document.getElementById('usersTableBody').innerHTML = STATE.db.users.map(u => `
+  const users = STATE.db.users || [];
+  document.getElementById('usersTableBody').innerHTML = users.map(u => `
     <tr>
       <td class="py-2 font-mono font-bold">${u.username}</td>
       <td class="py-2">${u.nama_lengkap}</td>
       <td class="py-2"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[11px]">${u.role}</span></td>
-      <td class="py-2 text-slate-500">${u.unit_usaha}</td>
+      <td class="py-2 text-slate-500">${u.unit_usaha || '-'}</td>
     </tr>
   `).join('');
 }
@@ -1613,6 +1656,7 @@ function switchTab(tab) {
   const titles = {
     dashboard: 'Dashboard Keuangan',
     transaksi: 'Transaksi & Buku Jurnal',
+    unit_usaha: 'Manajemen & Tambah Unit Usaha',
     dompet: 'Dompet, Kas & Rekonsiliasi RK',
     laporan: 'Laporan Keuangan (Kepmendesa 136/2022)',
     rutin: 'Jadwal Rutin, Aset Tetap & Piutang',
