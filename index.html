@@ -577,11 +577,11 @@
 
 <script>
 // ==================== URL WEB APP GOOGLE APPS SCRIPT TERTANAM ====================
-const DEFAULT_GAS_WEB_APP_URL = 'GANTI_DENGAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT_ANDA';
+const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwAW2mLceskXujdn4LcVKyygThkrpGi2xd0xZ_pHcb61hljfsMjKjD1LWlTzsALXObBWg/exec';
 
 function getActiveGasUrl() {
   const clean = (DEFAULT_GAS_WEB_APP_URL || '').trim();
-  if (!clean || clean.startsWith('GANTI_DENGAN_URL')) return '';
+  if (!clean || clean.startsWith('https://script.google.com/macros/s/AKfycbwAW2mLceskXujdn4LcVKyygThkrpGi2xd0xZ_pHcb61hljfsMjKjD1LWlTzsALXObBWg/exec')) return '';
   return clean;
 }
 
