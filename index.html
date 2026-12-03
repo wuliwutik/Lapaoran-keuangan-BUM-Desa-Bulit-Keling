@@ -327,6 +327,7 @@
                   <th class="p-2.5 text-right">Debit</th>
                   <th class="p-2.5 text-right">Kredit</th>
                   <th class="p-2.5 text-center">Bukti Drive</th>
+                  <th class="p-2.5 text-center" data-write-only="true">Aksi</th>
                 </tr>
               </thead>
               <tbody id="fullJurnalBody" class="divide-y divide-slate-100"></tbody>
@@ -336,6 +337,7 @@
                   <td id="jurnalTotalDebit" class="p-2.5 text-right tabular-nums text-blue-700">Rp0</td>
                   <td id="jurnalTotalKredit" class="p-2.5 text-right tabular-nums text-indigo-700">Rp0</td>
                   <td></td>
+                  <td data-write-only="true"></td>
                 </tr>
               </tfoot>
             </table>
@@ -532,7 +534,7 @@
   <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
       <div>
-        <h3 class="font-extrabold text-slate-900">Catat Transaksi Double-Entry (Kepmendesa 136/2022)</h3>
+        <h3 id="mjTitle" class="font-extrabold text-slate-900">Catat Transaksi Double-Entry (Kepmendesa 136/2022)</h3>
         <p class="text-xs text-slate-500">Pastikan Total Debit sama dengan Total Kredit sebelum menyimpan</p>
       </div>
       <button onclick="closeJurnalModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
@@ -559,7 +561,7 @@
         </div>
         <div>
           <label class="font-semibold text-slate-700">Entitas / Unit Usaha</label>
-          <select id="mjUnit" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200"></select>
+          <select id="mjUnit" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200"><option value="">— Pilih Unit Usaha —</option></select>
         </div>
       </div>
 
@@ -591,6 +593,7 @@
       <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
         <label class="font-bold text-blue-900 block mb-1">Lampiran Bukti Transaksi (Otomatis Unggah ke Google Drive)</label>
         <input id="mjFile" type="file" accept=".pdf,.jpg,.jpeg,.png" class="text-xs text-slate-600" />
+        <p id="mjFileExisting" class="hidden text-[11px] text-emerald-700 font-semibold mt-1"></p>
         <p class="text-[11px] text-slate-500 mt-1">Format: Kuitansi/Nota/Struk/Faktur (PDF, JPG, PNG). Disimpan otomatis ke folder tahun &amp; unit usaha.</p>
       </div>
 
@@ -906,6 +909,28 @@ async function syncData() {
   }
 }
 
+// ==================== DROPDOWN UNIT USAHA (MODAL JURNAL) ====================
+// Daftar unit aktif dari database; jika kosong/belum tersinkron, pakai daftar bawaan
+function getDaftarUnitAktif() {
+  const dariDb = (STATE.db.unit_usaha || []).filter(u =>
+    u && u.nama_unit && String(u.status_aktif || 'AKTIF').toUpperCase() === 'AKTIF'
+  );
+  return dariDb.length ? dariDb : DEFAULT_ENTITAS_UNIT;
+}
+
+function isiDropdownUnitJurnal(pilihan) {
+  const el = document.getElementById('mjUnit');
+  if (!el) return;
+  const prev = pilihan || el.value;
+  const list = getDaftarUnitAktif();
+  el.innerHTML = '<option value="">— Pilih Unit Usaha —</option>' +
+    list.map(u => {
+      const label = u.kode_bukti && u.kode_bukti !== 'KP' ? `${u.nama_unit} (${u.kode_bukti})` : u.nama_unit;
+      return `<option value="${escapeAttr(u.nama_unit)}">${escapeHtml(label)}</option>`;
+    }).join('');
+  if (prev && list.some(u => u.nama_unit === prev)) el.value = prev;
+}
+
 // ==================== MANAJEMEN UNIT USAHA ====================
 function refreshUnitDropdowns() {
   const units = STATE.db.unit_usaha || [];
@@ -919,9 +944,10 @@ function refreshUnitDropdowns() {
     filterEl.value = prevFilter;
   }
 
-  const unitOpts = units.map(u => `<option value="${u.nama_unit}">${u.nama_unit}</option>`).join('');
-  document.getElementById('mjUnit').innerHTML = unitOpts;
+  const unitList = getDaftarUnitAktif();
+  const unitOpts = unitList.map(u => `<option value="${escapeAttr(u.nama_unit)}">${escapeHtml(u.nama_unit)}</option>`).join('');
   document.getElementById('qeUnit').innerHTML = unitOpts;
+  isiDropdownUnitJurnal();
   if (units.some(u => u.nama_unit === 'Unit Usaha Budidaya Cabai')) {
     document.getElementById('qeUnit').value = 'Unit Usaha Budidaya Cabai';
   }
@@ -1219,10 +1245,14 @@ function renderJurnalTable() {
   const jenis = document.getElementById('filterJenisJurnal').value;
   const rows = getFilteredJurnal().filter(r => jenis === 'ALL' || r.jenis_jurnal === jenis);
   let sumD = 0, sumK = 0;
+  const buktiSudahTampil = new Set();
+  const isAdminNow = STATE.currentUser?.role === 'Admin/Bendahara';
 
   document.getElementById('fullJurnalBody').innerHTML = rows.map(r => {
     sumD += Number(r.debit || 0);
     sumK += Number(r.kredit || 0);
+    const barisPertama = !buktiSudahTampil.has(r.no_bukti);
+    buktiSudahTampil.add(r.no_bukti);
     return `
       <tr class="hover:bg-slate-50">
         <td class="p-2.5 whitespace-nowrap">${r.tanggal}</td>
@@ -1235,6 +1265,9 @@ function renderJurnalTable() {
         <td class="p-2.5 text-right tabular-nums font-semibold">${r.kredit ? rp(r.kredit) : '-'}</td>
         <td class="p-2.5 text-center">
           ${r.link_bukti_drive ? `<a href="${r.link_bukti_drive}" target="_blank" class="text-blue-600 font-bold hover:underline">📎 ${r.nama_file_bukti || 'Drive'}</a>` : '-'}
+        </td>
+        <td class="p-2.5 text-center" data-write-only="true" ${isAdminNow ? '' : 'style="display:none"'}>
+          ${barisPertama ? `<button type="button" data-bukti="${encodeURIComponent(r.no_bukti)}" onclick="editJurnal(decodeURIComponent(this.dataset.bukti))" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-bold hover:bg-amber-100">✏️ Edit</button>` : ''}
         </td>
       </tr>
     `;
@@ -1296,8 +1329,54 @@ document.getElementById('quickEntryForm').addEventListener('submit', async (e) =
   }
 });
 
+let EDIT_JURNAL_BUKTI = null; // no_bukti asli yang sedang diedit (null = mode tambah baru)
+let EDIT_JURNAL_FILE = null;  // lampiran lama yang dipertahankan saat edit
+
+function setModeJurnal(editing) {
+  document.getElementById('mjTitle').textContent = editing
+    ? `Edit Transaksi ${EDIT_JURNAL_BUKTI}`
+    : 'Catat Transaksi Double-Entry (Kepmendesa 136/2022)';
+  document.getElementById('mjSubmitBtn').textContent = editing ? 'Simpan Perubahan' : 'Simpan Jurnal & Unggah Bukti';
+  const info = document.getElementById('mjFileExisting');
+  if (editing && EDIT_JURNAL_FILE?.nama_file_bukti) {
+    info.textContent = `Lampiran saat ini: ${EDIT_JURNAL_FILE.nama_file_bukti} (kosongkan jika tidak ingin mengganti)`;
+    info.classList.remove('hidden');
+  } else {
+    info.classList.add('hidden');
+  }
+}
+
+// Buka modal dalam mode EDIT dengan data transaksi terisi
+function editJurnal(noBukti) {
+  const rows = (STATE.db.jurnal || []).filter(r => r.no_bukti === noBukti);
+  if (!rows.length) { alert('Data transaksi tidak ditemukan.'); return; }
+  openJurnalModal();
+  const first = rows[0];
+  EDIT_JURNAL_BUKTI = noBukti;
+  EDIT_JURNAL_FILE = {
+    link_bukti_drive: rows.find(r => r.link_bukti_drive)?.link_bukti_drive || '',
+    nama_file_bukti: rows.find(r => r.nama_file_bukti)?.nama_file_bukti || ''
+  };
+  document.getElementById('mjTanggal').value = String(first.tanggal || '').slice(0, 10);
+  document.getElementById('mjNoBukti').value = noBukti;
+  document.getElementById('mjJenis').value = first.jenis_jurnal || 'Transaksi';
+  isiDropdownUnitJurnal(first.unit_usaha);
+  document.getElementById('mjUraian').value = first.uraian || '';
+  const tbody = document.getElementById('mjLinesBody');
+  tbody.innerHTML = '';
+  rows.forEach(r => addModalLine(r.kode_akun, Number(r.debit || 0), Number(r.kredit || 0)));
+  setModeJurnal(true);
+}
+
 function openJurnalModal() {
+  EDIT_JURNAL_BUKTI = null;
+  EDIT_JURNAL_FILE = null;
+  document.getElementById('mjFile').value = '';
+  setModeJurnal(false);
   document.getElementById('jurnalModal').classList.remove('hidden');
+  // Isi pilihan unit usaha & pilih otomatis sesuai filter entitas yang aktif (jika bukan Gabungan)
+  const filterAktif = document.getElementById('filterEntitas')?.value;
+  isiDropdownUnitJurnal(filterAktif && filterAktif !== 'ALL' ? filterAktif : '');
   const tbody = document.getElementById('mjLinesBody');
   tbody.innerHTML = '';
   addModalLine('1.1.01.01', 0, 0);
@@ -1338,6 +1417,12 @@ document.getElementById('modalJurnalForm').addEventListener('submit', async (e) 
   const unit = document.getElementById('mjUnit').value;
   const uraian = document.getElementById('mjUraian').value;
 
+  if (!unit) {
+    alert('Pilih Entitas / Unit Usaha terlebih dahulu.');
+    document.getElementById('mjUnit').focus();
+    return;
+  }
+
   document.querySelectorAll('#mjLinesBody tr').forEach(tr => {
     const code = tr.querySelector('.mj-acc').value;
     const acc = (STATE.db.coa || []).find(c => c.kode_akun === code);
@@ -1369,9 +1454,16 @@ document.getElementById('modalJurnalForm').addEventListener('submit', async (e) 
 
   submitBtn.disabled = true;
   submitBtn.textContent = 'Menyimpan...';
+  const sedangEdit = !!EDIT_JURNAL_BUKTI;
 
   try {
     await saveNewJurnalBatch({
+      ...(sedangEdit ? {
+        no_bukti_lama: EDIT_JURNAL_BUKTI,
+        link_bukti_drive: fileObj ? '' : (EDIT_JURNAL_FILE?.link_bukti_drive || ''),
+        nama_file_bukti: fileObj ? '' : (EDIT_JURNAL_FILE?.nama_file_bukti || ''),
+        diedit_oleh: STATE.currentUser?.username || ''
+      } : {}),
       tanggal: document.getElementById('mjTanggal').value,
       no_bukti: document.getElementById('mjNoBukti').value,
       jenis_jurnal: document.getElementById('mjJenis').value,
@@ -1380,19 +1472,19 @@ document.getElementById('modalJurnalForm').addEventListener('submit', async (e) 
       lines,
       file: fileObj,
       diinput_oleh: STATE.currentUser?.username || ''
-    });
+    }, true, sedangEdit ? 'updateJurnal' : 'addJurnal');
     closeJurnalModal();
-    alert('Jurnal dan lampiran berhasil disimpan!');
+    alert(sedangEdit ? 'Perubahan transaksi berhasil disimpan!' : 'Jurnal dan lampiran berhasil disimpan!');
   } catch (err) {
     alert(`Gagal menyimpan jurnal: ${err.message}`);
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Simpan Jurnal & Unggah Bukti';
+    submitBtn.textContent = EDIT_JURNAL_BUKTI ? 'Simpan Perubahan' : 'Simpan Jurnal & Unggah Bukti';
   }
 });
 
-async function saveNewJurnalBatch(payload, shouldSync = true) {
-  await postGas({ action: 'addJurnal', payload });
+async function saveNewJurnalBatch(payload, shouldSync = true, action = 'addJurnal') {
+  await postGas({ action, payload });
   if (shouldSync) {
     await syncData();
   }
