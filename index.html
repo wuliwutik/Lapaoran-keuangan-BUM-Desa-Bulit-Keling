@@ -603,6 +603,139 @@
 </div>
 
 <script>
+// State lokal daftar unit usaha aktif
+window.appState = window.appState || {};
+window.appState.unitUsaha = window.appState.unitUsaha || [];
+
+const DEFAULT_ENTITAS_UNIT = [
+  { nama_unit: 'Kantor Pusat', kode_bukti: 'KP' },
+  { nama_unit: 'Unit Usaha Budidaya Cabai', kode_bukti: 'UUC' },
+  { nama_unit: 'Unit Usaha Pengelolaan Air Minum', kode_bukti: 'BPS-PA' }
+];
+
+/**
+ * Menemukan elemen <select> "Entitas / Unit Usaha" pada modal transaksi
+ */
+function findEntitasUnitSelect() {
+  return (
+    document.getElementById('jurnalUnitUsaha') ||
+    document.getElementById('entitasUnitUsaha') ||
+    document.getElementById('txUnitUsaha') ||
+    Array.from(document.querySelectorAll('select')).find(el => {
+      const text = (el.parentElement?.textContent || '') + ' ' + (el.id || '') + ' ' + (el.name || '');
+      return /entitas|unit\s*usaha/i.test(text);
+    }) ||
+    null
+  );
+}
+
+/**
+ * Mengisi otomatis dropdown "Entitas / Unit Usaha"
+ */
+function isiDropdownEntitasUnitUsaha(unitsInput) {
+  const selectEl = findEntitasUnitSelect();
+  if (!selectEl) return;
+
+  const incoming = Array.isArray(unitsInput)
+    ? unitsInput
+    : (Array.isArray(window.appState.unitUsaha) ? window.appState.unitUsaha : []);
+
+  const combined = [...DEFAULT_ENTITAS_UNIT, ...incoming];
+  const mapUnit = new Map();
+
+  combined.forEach(item => {
+    const nama = typeof item === 'string'
+      ? item.trim()
+      : String(item?.nama_unit || item?.nama || item?.unit_usaha || '').trim();
+    if (!nama) return;
+
+    const status = typeof item === 'object' && item?.status_aktif
+      ? String(item.status_aktif).toUpperCase()
+      : 'AKTIF';
+    if (status !== 'AKTIF') return;
+
+    const kode = typeof item === 'object' ? String(item?.kode_bukti || '').trim() : '';
+    const key = nama.toLowerCase();
+    if (!mapUnit.has(key)) {
+      mapUnit.set(key, { nama_unit: nama, kode_bukti: kode });
+    } else if (kode && !mapUnit.get(key).kode_bukti) {
+      mapUnit.get(key).kode_bukti = kode;
+    }
+  });
+
+  const listUnit = Array.from(mapUnit.values());
+  window.appState.unitUsaha = listUnit;
+
+  const nilaiSebelumnya = selectEl.value;
+  selectEl.innerHTML = listUnit
+    .map(u => {
+      const label = u.kode_bukti ? `${u.nama_unit} (${u.kode_bukti})` : u.nama_unit;
+      return `<option value="${escapeAttr(u.nama_unit)}">${escapeHtml(label)}</option>`;
+    })
+    .join('');
+
+  if (nilaiSebelumnya && listUnit.some(u => u.nama_unit === nilaiSebelumnya)) {
+    selectEl.value = nilaiSebelumnya;
+  } else if (listUnit.length > 0) {
+    selectEl.value = listUnit[0].nama_unit;
+  }
+}
+
+/**
+ * Panggil saat data dari getAllData / Sinkron tiba
+ */
+function handleDataTersinkron(data) {
+  const units = data?.unit_usaha || data?.unitUsaha || data?.units || [];
+  isiDropdownEntitasUnitUsaha(units);
+}
+
+/**
+ * Panggil saat modal "Catat Transaksi Double-Entry" dibuka
+ */
+function onModalTransaksiDibuka(unitsData) {
+  isiDropdownEntitasUnitUsaha(unitsData || window.appState.unitUsaha);
+}
+
+/**
+ * Mengambil nilai Entitas / Unit Usaha yang sedang dipilih pengguna
+ */
+function getSelectedEntitasUnitUsaha() {
+  const selectEl = findEntitasUnitSelect();
+  const val = selectEl ? String(selectEl.value || '').trim() : '';
+  return val || 'Kantor Pusat';
+}
+
+/**
+ * Menyusun payload addJurnal dengan unit_usaha terpilih
+ */
+function buildPayloadJurnalDenganUnit(basePayload = {}) {
+  const unitTerpilih = getSelectedEntitasUnitUsaha();
+  const lines = Array.isArray(basePayload.lines)
+    ? basePayload.lines.map(line => ({
+        ...line,
+        unit_usaha: line.unit_usaha || unitTerpilih,
+        debit: Math.round(Number(line.debit || 0)),
+        kredit: Math.round(Number(line.kredit || 0))
+      }))
+    : [];
+
+  return {
+    ...basePayload,
+    unit_usaha: unitTerpilih,
+    lines
+  };
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/"/g, '&quot;');
+}
 // ==================== URL WEB APP GOOGLE APPS SCRIPT ====================
 const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbygNcVM21R9H00t2D2OjH1hMteQqMFICd4DBIGx7Q_mACdz5pkVPKf-f1AV9N8KcE_MWQ/exec';
 
